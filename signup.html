@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up - CraftGallery</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap');
+        :root {
+            --primary-color: #8b7355;
+            --accent-color: #d4af37;
+            --light-color: #f8f6f3;
+            --text-primary: #3d3d3d;
+            --text-secondary: #6b6b6b;
+            --gradient-hero: linear-gradient(135deg, #8b7355 0%, #4a7c59 50%, #6b5b47 100%);
+            --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+            --radius-xl: 1rem;
+            --radius-2xl: 1.5rem;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Poppins', sans-serif;
+            display: flex; justify-content: center; align-items: center; min-height: 100vh;
+            background: var(--gradient-hero); position: relative; overflow: hidden;
+        }
+        .signup-container {
+            position: relative; z-index: 1; background-color: var(--light-color);
+            padding: 45px 55px; border-radius: var(--radius-2xl); box-shadow: var(--shadow-xl);
+            width: 100%; max-width: 460px; text-align: center; border: 1px solid rgba(255,255,255,0.2);
+        }
+        .signup-title { font-size: 26px; font-weight: 600; color: var(--text-primary); margin-bottom: 35px; letter-spacing: 1.5px; }
+        .form-group { margin-bottom: 18px; text-align: left; }
+        .form-input { width: 100%; padding: 14px; border: 1px solid #e0e0d5; border-radius: var(--radius-xl); background: #fff; font-size: 15px; color: var(--text-secondary); transition: border-color .3s, box-shadow .3s; }
+        .form-input:focus { outline: none; border-color: var(--primary-color); box-shadow: 0 0 0 3px rgba(139,115,85,.15); }
+        .helper { font-size: 12px; color: #9a9a9a; margin-top: 6px; }
+        .signup-button { width: 100%; padding: 16px; border: none; border-radius: var(--radius-xl); background: var(--primary-color); color: #fff; font-size: 16px; font-weight: 600; cursor: pointer; transition: background-color .3s, transform .2s; box-shadow: 0 4px 15px rgba(139,115,85,.3); }
+        .signup-button:hover { background: #6b5b47; transform: translateY(-2px); }
+        .options { margin-top: 18px; font-size: 14px; }
+        .options a { color: var(--primary-color); text-decoration: none; font-weight: 500; }
+        .particle { position: absolute; border-radius: 50%; pointer-events: none; animation: magicalFloat 12s infinite ease-in-out; }
+        .sparkle { width: 3px; height: 3px; background: radial-gradient(circle, var(--accent-color), #f39c12); box-shadow: 0 0 8px var(--accent-color), 0 0 15px #f39c12; }
+        @keyframes magicalFloat {
+            0% { transform: translateY(100vh) translateX(0) scale(0); opacity: 0; }
+            10% { opacity: 1; transform: translateY(90vh) translateX(20px) scale(1); }
+            50% { transform: translateY(50vh) translateX(-30px) scale(1.2); }
+            90% { opacity: 1; transform: translateY(10vh) translateX(40px) scale(.8); }
+            100% { transform: translateY(-10vh) translateX(0) scale(0); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+    <div class="signup-container">
+        <h1 class="signup-title">CREATE ACCOUNT</h1>
+        <form id="signup-form" autocomplete="on">
+            <div class="form-group">
+                <input type="text" id="name" class="form-input" placeholder="Full Name" required>
+            </div>
+            <div class="form-group">
+                <input type="email" id="email" class="form-input" placeholder="Email" required>
+            </div>
+            <div class="form-group">
+                <input type="password" id="password" class="form-input" placeholder="Password (min 6 chars)" minlength="6" required>
+                <div class="helper">Use at least 6 characters</div>
+            </div>
+            <div class="form-group">
+                <input type="password" id="confirm" class="form-input" placeholder="Confirm Password" minlength="6" required>
+            </div>
+            <button type="submit" id="signup-button" class="signup-button">Create Account</button>
+            <div class="options">Already have an account? <a href="login.html">Sign In</a></div>
+        </form>
+    </div>
+
+    <script>
+        // Simple local signup: store hashed-ish credentials in localStorage (demo only)
+        function hashLite(str){ try { return btoa(unescape(encodeURIComponent(str))); } catch(_) { return str; } }
+
+        document.getElementById('signup-form').addEventListener('submit', function(e){
+            e.preventDefault();
+            var name = document.getElementById('name').value.trim();
+            var email = document.getElementById('email').value.trim().toLowerCase();
+            var password = document.getElementById('password').value;
+            var confirm = document.getElementById('confirm').value;
+            if (!name || !email || !password || !confirm) { alert('Please fill in all fields'); return; }
+            if (password.length < 6) { alert('Password must be at least 6 characters'); return; }
+            if (password !== confirm) { alert('Passwords do not match'); return; }
+
+            var btn = document.getElementById('signup-button');
+            btn.textContent = 'Creating account...';
+            btn.disabled = true;
+
+            setTimeout(function(){
+                try {
+                    var usersRaw = localStorage.getItem('cg_users');
+                    var users = usersRaw ? JSON.parse(usersRaw) : {};
+                    if (users[email]) { alert('An account with this email already exists.'); btn.textContent='Create Account'; btn.disabled=false; return; }
+                    users[email] = { name: name, email: email, password: hashLite(password) };
+                    localStorage.setItem('cg_users', JSON.stringify(users));
+                    // Auto-login after signup
+                    sessionStorage.setItem('cg_auth', '1');
+                    sessionStorage.setItem('cg_username', name);
+                    // Redirect to intended page or home
+                    var next = sessionStorage.getItem('cg_redirect') || 'index.html';
+                    window.location.replace(next);
+                } catch (err) {
+                    console.error(err);
+                    alert('Unable to save your account locally.');
+                    btn.textContent='Create Account';
+                    btn.disabled=false;
+                }
+            }, 800);
+        });
+
+        // Background sparkles
+        function createSparkle() {
+            var particle = document.createElement('div');
+            particle.className = 'particle sparkle';
+            particle.style.left = Math.random() * window.innerWidth + 'px';
+            particle.style.animationDelay = Math.random() * 12 + 's';
+            particle.style.animationDuration = (Math.random() * 6 + 6) + 's';
+            document.body.appendChild(particle);
+            setTimeout(function(){ particle.remove(); }, 12000);
+        }
+        setInterval(createSparkle, 200);
+    </script>
+</body>
+</html>
+
+

@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Learn crafting skills with CraftGallery's comprehensive tutorials for all levels">
+    <meta name="keywords" content="craft tutorials, crafting lessons, DIY crafts, artisan skills">
+    <meta name="author" content="CraftGallery">
+    <title>CraftGallery - Tutorials</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Skip to main content link for accessibility -->
+    <a href="#main-content" class="skip-link">Skip to content</a>
+    
+    <!-- Back to top button -->
+    <button id="back-to-top" class="back-to-top" aria-label="Back to top">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+    
+    <!-- Navigation Component -->
+    <div id="navigation-container"></div>
+
+    <!-- Hero Section -->
+    <section class="gallery-hero">
+        <div class="container">
+            <h1>Craft Tutorials & Workshops</h1>
+            <p>Discover comprehensive tutorials and workshops to help you learn and master traditional Malaysian craft techniques from our expert artisans.</p>
+        </div>
+    </section>
+
+    <main id="main-content" class="main-container">
+        <section class="filter-container" aria-labelledby="filter-heading">
+            <h2 id="filter-heading" class="filter-heading">
+                <i class="fas fa-filter"></i> Find the Perfect Tutorial
+            </h2>
+            <div class="filter-row">
+                <div class="filter-group">
+                    <label class="filter-label" for="search-input">Search</label>
+                    <div class="search-box">
+                        <input id="search-input" type="text" placeholder="Search for tutorials..." aria-label="Search tutorials">
+                        <span class="search-icon" aria-hidden="true">
+                            <i class="fas fa-search"></i>
+                        </span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="filter-row">
+                <div class="filter-group">
+                    <label class="filter-label">Skill Level</label>
+                    <div class="skill-tabs" role="radiogroup" aria-label="Filter by skill level">
+                        <button class="skill-tab active" data-skill="all" role="radio" aria-checked="true">All Levels</button>
+                        <button class="skill-tab" data-skill="beginner" role="radio" aria-checked="false">Beginner</button>
+                        <button class="skill-tab" data-skill="intermediate" role="radio" aria-checked="false">Intermediate</button>
+                        <button class="skill-tab" data-skill="advanced" role="radio" aria-checked="false">Advanced</button>
+                    </div>
+                </div>
+                
+                <div class="filter-group">
+                    <label class="filter-label">Category</label>
+                    <div class="category-tabs" role="radiogroup" aria-label="Filter by category">
+                        <button class="category-tab active" data-category="all" role="radio" aria-checked="true">All Categories</button>
+                        <button class="category-tab" data-category="pottery" role="radio" aria-checked="false">Pottery</button>
+                        <button class="category-tab" data-category="weaving" role="radio" aria-checked="false">Weaving</button>
+                        <button class="category-tab" data-category="woodwork" role="radio" aria-checked="false">Woodwork</button>
+                        <button class="category-tab" data-category="batik" role="radio" aria-checked="false">Batik</button>
+                        <button class="category-tab" data-category="kite" role="radio" aria-checked="false">Kite Making</button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="filter-actions">
+                <button type="button" class="filter-btn filter-btn-reset" id="reset-filters">Reset Filters</button>
+                <button type="button" class="filter-btn filter-btn-apply" id="apply-filters">Apply Filters</button>
+            </div>
+        </section>
+
+        <section id="featured-tutorial" class="featured-tutorial" aria-labelledby="featured-tutorial-heading">
+            <span class="featured-label">Featured</span>
+            <div class="featured-image">
+                <img src="./video1.png" alt="Mastering the Pottery Wheel Tutorial" loading="lazy">
+                <div class="video-play-button video-trigger" data-video-id="cMWwkrODJRc">
+                    <i class="fab fa-youtube"></i>
+                </div>
+            </div>
+            <div class="featured-content">
+                <div class="tutorial-category-pills">
+                    <span class="tutorial-category-pill">Pottery</span>
+                    <span class="tutorial-category-pill">Techniques</span>
+                </div>
+                <h2 id="featured-tutorial-heading">Mastering the Pottery Wheel</h2>
+                
+                <div class="tutorial-rating">
+                    <div class="rating-stars">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star-half-alt"></i>
+                    </div>
+                    <span class="rating-count">(128 reviews)</span>
+                </div>
+                
+                <div class="tutorial-stats">
+                    <div class="tutorial-stat">
+                        <i class="fas fa-clock"></i>
+                        <span>6 minutes</span>
+                    </div>
+                    <div class="tutorial-stat">
+                        <i class="fas fa-signal"></i>
+                        <span>Beginner friendly</span>
+                    </div>
+                </div>
+                
+                <p class="featured-description">Learn the fundamentals of using a pottery wheel in this comprehensive tutorial. This video covers everything from preparing your clay to centering, pulling, and shaping your first vessel. Perfect for beginners who want to start their pottery journey right.</p>
+                
+                <div class="featured-actions">
+                    <a href="https://youtu.be/cMWwkrODJRc" class="featured-btn featured-btn-primary" target="_blank" rel="noopener">
+                        <i class="fab fa-youtube"></i> Watch on YouTube
+                    </a>
+                    <button class="featured-btn featured-btn-secondary video-trigger" data-video-id="cMWwkrODJRc">
+                        <i class="fas fa-eye"></i> Preview
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tutorials Container -->
+        <div id="tutorials-container"></div>
+
+        <section class="faq-section" aria-labelledby="faq-heading">
+            <h2 id="faq-heading" class="section-heading">Frequently Asked Questions</h2>
+            <div class="faq-container">
+                <div class="faq-item">
+                    <div class="faq-question" tabindex="0" aria-expanded="false">
+                        <span>Do I need special equipment to follow along with the tutorials?</span>
+                        <span class="faq-icon"><i class="fas fa-chevron-down"></i></span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Most of our beginner tutorials are designed to require minimal specialized equipment. At the beginning of each tutorial, our instructors provide a detailed list of materials and tools needed, with suggestions for alternatives when possible.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question" tabindex="0" aria-expanded="false">
+                        <span>Can I watch the tutorials at my own pace?</span>
+                        <span class="faq-icon"><i class="fas fa-chevron-down"></i></span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Absolutely! Our tutorials are hosted on YouTube, so you can pause, rewind, and revisit them as many times as you need. This makes it easy to learn at your own pace and return to specific techniques that you want to master.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question" tabindex="0" aria-expanded="false">
+                        <span>How can I get feedback on my projects?</span>
+                        <span class="faq-icon"><i class="fas fa-chevron-down"></i></span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>We encourage students to share their work in the comments section of our YouTube videos. Our instructors regularly check these comments and provide feedback. Additionally, you can join our Facebook community group where both instructors and fellow craft enthusiasts offer support.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question" tabindex="0" aria-expanded="false">
+                        <span>Are there tutorials suitable for children?</span>
+                        <span class="faq-icon"><i class="fas fa-chevron-down"></i></span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Yes! We have a selection of tutorials specifically designed for younger crafters (with adult supervision). These are clearly marked with a "Family-Friendly" tag and include simpler projects with age-appropriate techniques.</p>
+                    </div>
+                        </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question" tabindex="0" aria-expanded="false">
+                        <span>Do you provide subtitles or translations for the tutorials?</span>
+                        <span class="faq-icon"><i class="fas fa-chevron-down"></i></span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Yes, all of our tutorials include English subtitles, and many are also available with Malay, Mandarin, and Tamil subtitles. We're continuously working to expand our language options.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- YouTube Video Modal -->
+    <div class="video-modal" id="video-modal">
+        <div class="video-container">
+            <button class="close-video" id="close-video" aria-label="Close video">
+                <i class="fas fa-times"></i>
+            </button>
+            <iframe id="youtube-frame" src="" title="YouTube video player" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+        </div>
+    </div>
+
+    <!-- Footer Component -->
+    <div id="footer-container"></div>
+
+    <!-- Scripts -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Back to top button
+            const backToTopBtn = document.getElementById('back-to-top');
+            
+            window.addEventListener('scroll', () => {
+                backToTopBtn.classList.toggle('visible', window.scrollY > 500);
+            });
+            
+            backToTopBtn.addEventListener('click', () => {
+                window.scrollTo({
+                    top: 0,
+                    behavior: 'smooth'
+                });
+            });
+
+            // YouTube Video Modal
+            const videoModal = document.getElementById('video-modal');
+            const youtubeFrame = document.getElementById('youtube-frame');
+            const closeVideo = document.getElementById('close-video');
+            
+            function openVideoModal(videoId) {
+                youtubeFrame.src = `https://www.youtube.com/embed/${videoId}?autoplay=1`;
+                videoModal.classList.add('active');
+                document.body.style.overflow = 'hidden';
+            }
+            
+            // Close modal and stop YouTube video
+            closeVideo.addEventListener('click', () => {
+                videoModal.classList.remove('active');
+                youtubeFrame.src = '';
+                document.body.style.overflow = '';
+            });
+            
+            videoModal.addEventListener('click', (e) => {
+                if (e.target === videoModal) {
+                    closeVideo.click();
+                }
+            });
+            
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape' && videoModal.classList.contains('active')) {
+                    closeVideo.click();
+                }
+            });
+
+            // Video triggers
+            document.addEventListener('click', (e) => {
+                if (e.target.closest('.video-trigger') || e.target.closest('.video-play-button')) {
+                    e.preventDefault();
+                    const trigger = e.target.closest('.video-trigger') || e.target.closest('.video-play-button');
+                    const videoId = trigger.getAttribute('data-video-id');
+                    if (videoId) {
+                        openVideoModal(videoId);
+                    }
+                }
+            });
+
+            // FAQ accordion
+            const faqQuestions = document.querySelectorAll('.faq-question');
+            faqQuestions.forEach(question => {
+                question.addEventListener('click', () => {
+                    const faqItem = question.parentElement;
+                    const isOpen = faqItem.classList.contains('active');
+                    
+                    // Close all FAQ items
+                    document.querySelectorAll('.faq-item').forEach(item => {
+                        item.classList.remove('active');
+                        item.querySelector('.faq-question').setAttribute('aria-expanded', 'false');
+                    });
+                    
+                    // Open clicked FAQ item if it was closed
+                    if (!isOpen) {
+                        faqItem.classList.add('active');
+                        question.setAttribute('aria-expanded', 'true');
+                    }
+                });
+            });
+
+            // Section visibility with IntersectionObserver
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) entry.target.classList.add('visible');
+                });
+            }, { threshold: 0.1 });
+            
+            document.querySelectorAll('.featured-tutorial, .tutorials-section, .faq-section').forEach(section => {
+                observer.observe(section);
+            });
+        });
+    </script>
+
+    <script src="jss.js"></script>
+</body>
+</html>
+

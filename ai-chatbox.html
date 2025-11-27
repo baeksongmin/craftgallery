@@ -1,0 +1,933 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Assistant - CraftGallery</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* AI Assist Design - Like Reference Image */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html, body {
+            height: 100%;
+            width: 100%;
+            overflow-x: hidden;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f5f5f5;
+        }
+
+        /* Main Container - Full Page */
+        .ai-page-wrapper {
+            min-height: 100vh;
+            width: 100%;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .ai-container {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 20px;
+            min-height: 100vh;
+            position: relative;
+            background: #f5f5f5;
+        }
+
+        /* AI Chat Dialog Box */
+        .ai-dialog-box {
+            background: white;
+            border-radius: 24px;
+            padding: 40px;
+            max-width: 800px;
+            width: 100%;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* Header */
+        .ai-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+            margin-bottom: 40px;
+        }
+
+        .ai-logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 24px;
+            font-weight: 600;
+            color: #333;
+        }
+
+        .ai-logo-icon {
+            width: 32px;
+            height: 32px;
+            background: linear-gradient(135deg, #4CAF50, #45a049);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 16px;
+        }
+
+        .ai-close-btn {
+            width: 40px;
+            height: 40px;
+            background: rgba(0, 0, 0, 0.05);
+            border: none;
+            border-radius: 50%;
+            color: #666;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            transition: all 0.2s ease;
+        }
+
+        .ai-close-btn:hover {
+            background: rgba(0, 0, 0, 0.1);
+            color: #333;
+        }
+
+        /* Main Content Area */
+        .ai-main-content {
+            display: flex;
+            align-items: center;
+            gap: 60px;
+            width: 100%;
+            margin-bottom: 40px;
+        }
+
+        /* Left Side - Orb and Prompt */
+        .ai-left-side {
+            flex: 1;
+            text-align: center;
+        }
+
+        .ai-orb {
+            width: 200px;
+            height: 200px;
+            background: radial-gradient(circle at 30% 30%, 
+                rgba(76, 175, 80, 0.9) 0%, 
+                rgba(76, 175, 80, 0.7) 30%, 
+                rgba(76, 175, 80, 0.5) 60%, 
+                rgba(76, 175, 80, 0.3) 100%);
+            border-radius: 50%;
+            margin: 0 auto 30px;
+            position: relative;
+            box-shadow: 
+                0 0 60px rgba(76, 175, 80, 0.4),
+                0 0 120px rgba(76, 175, 80, 0.3),
+                0 0 180px rgba(76, 175, 80, 0.2);
+            animation: orb-glow 3s ease-in-out infinite alternate;
+        }
+
+        .ai-orb::before {
+            content: '';
+            position: absolute;
+            top: 20%;
+            left: 20%;
+            width: 60%;
+            height: 60%;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.4) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        @keyframes orb-glow {
+            0% { 
+                box-shadow: 
+                    0 0 60px rgba(76, 175, 80, 0.4),
+                    0 0 120px rgba(76, 175, 80, 0.3),
+                    0 0 180px rgba(76, 175, 80, 0.2);
+            }
+            100% { 
+                box-shadow: 
+                    0 0 80px rgba(76, 175, 80, 0.6),
+                    0 0 160px rgba(76, 175, 80, 0.4),
+                    0 0 240px rgba(76, 175, 80, 0.3);
+            }
+        }
+
+        .ai-main-prompt {
+            font-size: 24px;
+            font-weight: 500;
+            color: #666;
+            line-height: 1.4;
+        }
+
+        /* Right Side - Suggestions */
+        .ai-right-side {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            align-items: flex-start;
+        }
+
+        .ai-suggestion-btn {
+            background: white;
+            border: 1px solid #e0e0e0;
+            border-radius: 12px;
+            padding: 16px 24px;
+            font-size: 16px;
+            color: #333;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            width: 100%;
+            text-align: left;
+            font-weight: 400;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .ai-suggestion-btn:hover {
+            border-color: #4CAF50;
+            background: #f8fff8;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(76, 175, 80, 0.15);
+        }
+
+        .ai-show-more {
+            color: #4CAF50;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: opacity 0.2s ease;
+            margin-top: 10px;
+            padding: 8px 16px;
+            border-radius: 8px;
+            align-self: flex-start;
+        }
+
+        .ai-show-more:hover {
+            opacity: 0.8;
+            background: rgba(76, 175, 80, 0.1);
+        }
+
+        /* Hidden Suggestions */
+        .ai-hidden-suggestions {
+            display: none;
+            flex-direction: column;
+            gap: 16px;
+            margin-top: 20px;
+            width: 100%;
+        }
+
+        .ai-hidden-suggestions.show {
+            display: flex;
+        }
+
+        /* Input Section */
+        .ai-input-section {
+            width: 100%;
+            display: flex;
+            gap: 16px;
+            align-items: center;
+            background: white;
+            border: 1px solid #e0e0e0;
+            border-radius: 16px;
+            padding: 20px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .ai-chat-input {
+            flex: 1;
+            padding: 16px 20px;
+            border: none;
+            border-radius: 12px;
+            font-size: 16px;
+            outline: none;
+            transition: all 0.2s ease;
+            background: #f8f9fa;
+            font-family: 'Inter', sans-serif;
+            color: #333;
+        }
+
+        .ai-chat-input:focus {
+            background: white;
+            box-shadow: 0 0 0 3px rgba(76, 175, 80, 0.1);
+        }
+
+        .ai-chat-input::placeholder {
+            color: #999;
+        }
+
+        .ai-send-btn {
+            width: 50px;
+            height: 50px;
+            background: #4CAF50;
+            border: none;
+            border-radius: 12px;
+            color: white;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            flex-shrink: 0;
+        }
+
+        .ai-send-btn:hover {
+            background: #45a049;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(76, 175, 80, 0.3);
+        }
+
+        /* Topics Section */
+        .ai-topics-section {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #666;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            padding: 8px 12px;
+            border-radius: 8px;
+            transition: all 0.2s ease;
+            margin-top: 15px;
+        }
+
+        .ai-topics-section:hover {
+            background: rgba(76, 175, 80, 0.1);
+            color: #4CAF50;
+        }
+
+        .ai-topics-icon {
+            width: 20px;
+            height: 20px;
+            background: linear-gradient(135deg, #4CAF50, #45a049);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 10px;
+        }
+
+        /* Topics Dropdown */
+        .ai-topics-dropdown {
+            display: none;
+            position: absolute;
+            bottom: 100%;
+            left: 50%;
+            transform: translateX(-50%);
+            background: white;
+            border: 1px solid #e0e0e0;
+            border-radius: 12px;
+            padding: 16px;
+            min-width: 200px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+            z-index: 200;
+            margin-bottom: 10px;
+        }
+
+        .ai-topics-dropdown.show {
+            display: block;
+        }
+
+        .ai-topics-dropdown h4 {
+            color: #333;
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 12px;
+            text-align: center;
+        }
+
+        .ai-topics-list {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .ai-topic-item {
+            padding: 8px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            color: #666;
+            font-size: 14px;
+        }
+
+        .ai-topic-item:hover {
+            background: #f8f9fa;
+            color: #4CAF50;
+        }
+
+        /* Chat Interface */
+        .ai-chat-interface {
+            display: none;
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: white;
+            z-index: 20;
+            flex-direction: column;
+        }
+
+        .ai-chat-header {
+            padding: 20px 30px;
+            border-bottom: 1px solid #e0e0e0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #f8f9fa;
+        }
+
+        .ai-chat-title {
+            font-size: 20px;
+            font-weight: 600;
+            color: #333;
+        }
+
+        .ai-back-btn {
+            background: none;
+            border: none;
+            color: #666;
+            cursor: pointer;
+            font-size: 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 12px;
+            border-radius: 8px;
+            transition: all 0.2s ease;
+        }
+
+        .ai-back-btn:hover {
+            background: #e9ecef;
+            color: #333;
+        }
+
+        .ai-chat-messages {
+            flex: 1;
+            padding: 30px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            background: #f8f9fa;
+        }
+
+        .ai-message {
+            max-width: 70%;
+            padding: 16px 20px;
+            border-radius: 16px;
+            font-size: 15px;
+            line-height: 1.5;
+            word-wrap: break-word;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+        }
+
+        .ai-message.user {
+            background: #4CAF50;
+            color: white;
+            align-self: flex-end;
+        }
+
+        .ai-message.assistant {
+            background: white;
+            color: #333;
+            align-self: flex-start;
+            border: 1px solid #e9ecef;
+        }
+
+        /* AI Thinking Indicator */
+        .ai-thinking {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: white;
+            border: 1px solid #e9ecef;
+            border-radius: 16px;
+            padding: 16px 20px;
+            max-width: 70%;
+            align-self: flex-start;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+        }
+
+        .ai-thinking-dots {
+            display: flex;
+            gap: 4px;
+        }
+
+        .ai-thinking-dot {
+            width: 8px;
+            height: 8px;
+            background: #4CAF50;
+            border-radius: 50%;
+            animation: thinking-bounce 1.4s ease-in-out infinite both;
+        }
+
+        .ai-thinking-dot:nth-child(1) { animation-delay: -0.32s; }
+        .ai-thinking-dot:nth-child(2) { animation-delay: -0.16s; }
+        .ai-thinking-dot:nth-child(3) { animation-delay: 0s; }
+
+        @keyframes thinking-bounce {
+            0%, 80%, 100% {
+                transform: scale(0);
+                opacity: 0.5;
+            }
+            40% {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        .ai-thinking-text {
+            color: #666;
+            font-size: 14px;
+            font-style: italic;
+        }
+
+        .ai-chat-input-area {
+            padding: 20px 30px;
+            border-top: 1px solid #e0e0e0;
+            display: flex;
+            gap: 16px;
+            align-items: center;
+            background: white;
+        }
+
+        .ai-chat-input-area .ai-chat-input {
+            position: static;
+            box-shadow: none;
+        }
+
+        .ai-chat-input-area .ai-send-btn {
+            position: static;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .ai-container {
+                padding: 20px 15px;
+                min-height: 100vh;
+            }
+
+            .ai-dialog-box {
+                padding: 30px 20px;
+            }
+
+            .ai-main-content {
+                flex-direction: column;
+                gap: 40px;
+            }
+
+            .ai-orb {
+                width: 150px;
+                height: 150px;
+                margin-bottom: 25px;
+            }
+
+            .ai-main-prompt {
+                font-size: 20px;
+            }
+
+            .ai-right-side {
+                align-items: center;
+                width: 100%;
+            }
+
+            .ai-suggestion-btn {
+                text-align: center;
+            }
+
+            .ai-topics-dropdown {
+                left: 20px;
+                transform: none;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .ai-container {
+                padding: 15px 10px;
+            }
+
+            .ai-dialog-box {
+                padding: 25px 15px;
+            }
+
+            .ai-orb {
+                width: 120px;
+                height: 120px;
+                margin-bottom: 20px;
+            }
+
+            .ai-main-prompt {
+                font-size: 18px;
+            }
+
+            .ai-suggestion-btn {
+                padding: 14px 20px;
+                font-size: 15px;
+            }
+
+            .ai-input-section {
+                padding: 15px;
+            }
+
+            .ai-chat-input {
+                padding: 14px 18px;
+                font-size: 15px;
+            }
+
+            .ai-send-btn {
+                width: 45px;
+                height: 45px;
+                font-size: 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation Component -->
+    <div id="navigation-container"></div>
+
+    <!-- Main AI Interface -->
+    <div class="ai-page-wrapper">
+        <div class="ai-container">
+            <!-- AI Dialog Box -->
+            <div class="ai-dialog-box">
+                <!-- Header -->
+                <div class="ai-header">
+                    <div class="ai-logo">
+                        <div class="ai-logo-icon">
+                            <i class="fas fa-sparkles"></i>
+                        </div>
+                        AI Assist
+                    </div>
+                    <button class="ai-close-btn" onclick="window.history.back()">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+
+                <!-- Main Content Area -->
+                <div class="ai-main-content">
+                    <!-- Left Side - Orb and Prompt -->
+                    <div class="ai-left-side">
+                        <div class="ai-orb"></div>
+                        <div class="ai-main-prompt">
+                            What do you want to know about CraftGallery?
+                        </div>
+                    </div>
+
+                    <!-- Right Side - Suggestions -->
+                    <div class="ai-right-side">
+                        <button class="ai-suggestion-btn" onclick="askQuestion('Tell me about Malaysian crafts')">
+                            Tell me about Malaysian crafts
+                        </button>
+                        <button class="ai-suggestion-btn" onclick="askQuestion('How do I navigate the website?')">
+                            How do I navigate the website?
+                        </button>
+                        <button class="ai-suggestion-btn" onclick="askQuestion('What events are happening?')">
+                            What events are happening?
+                        </button>
+                        <div class="ai-show-more" onclick="toggleMoreSuggestions()">Show more</div>
+                    </div>
+                </div>
+
+                <!-- Hidden Suggestions -->
+                <div class="ai-hidden-suggestions" id="ai-hidden-suggestions">
+                    <button class="ai-suggestion-btn" onclick="askQuestion('Where can I find artisan profiles?')">
+                        Where can I find artisan profiles?
+                    </button>
+                    <button class="ai-suggestion-btn" onclick="askQuestion('What tutorials are available?')">
+                        What tutorials are available?
+                    </button>
+                    <button class="ai-suggestion-btn" onclick="askQuestion('How do I contact CraftGallery?')">
+                        How do I contact CraftGallery?
+                    </button>
+                    <button class="ai-suggestion-btn" onclick="askQuestion('Tell me about Malaysian culture')">
+                        Tell me about Malaysian culture
+                    </button>
+                </div>
+
+                <!-- Input Section -->
+                <div class="ai-input-section">
+                    <input type="text" class="ai-chat-input" id="ai-chat-input" placeholder="Ask me anything..." autocomplete="off">
+                    <button class="ai-send-btn" id="ai-send-btn" onclick="sendMessage()">
+                        <i class="fas fa-paper-plane"></i>
+                    </button>
+                </div>
+
+                <!-- Topics Section -->
+                <div class="ai-topics-section" onclick="toggleTopics()">
+                    <div class="ai-topics-icon">
+                        <i class="fas fa-sparkles"></i>
+                    </div>
+                    Topics
+                </div>
+            </div>
+
+            <!-- Topics Dropdown -->
+            <div class="ai-topics-dropdown" id="ai-topics-dropdown">
+                <h4>Popular Topics</h4>
+                <div class="ai-topics-list">
+                    <div class="ai-topic-item" onclick="askTopic('Malaysian Handicrafts')">Malaysian Handicrafts</div>
+                    <div class="ai-topic-item" onclick="askTopic('Traditional Artisans')">Traditional Artisans</div>
+                    <div class="ai-topic-item" onclick="askTopic('Cultural Heritage')">Cultural Heritage</div>
+                    <div class="ai-topic-item" onclick="askTopic('Craft Techniques')">Craft Techniques</div>
+                    <div class="ai-topic-item" onclick="askTopic('Local Materials')">Local Materials</div>
+                    <div class="ai-topic-item" onclick="askTopic('Craft History')">Craft History</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Chat Interface (Hidden) -->
+    <div class="ai-chat-interface" id="ai-chat-interface">
+        <div class="ai-chat-header">
+            <button class="ai-back-btn" onclick="showMainInterface()">
+                <i class="fas fa-arrow-left"></i>
+                Back
+            </button>
+            <div class="ai-chat-title">AI Assistant</div>
+            <div></div>
+        </div>
+        
+        <div class="ai-chat-messages" id="ai-chat-messages">
+            <!-- Messages will appear here -->
+        </div>
+        
+        <div class="ai-chat-input-area">
+            <input type="text" class="ai-chat-input" id="ai-chat-input-chat" placeholder="Ask me anything..." autocomplete="off">
+            <button class="ai-send-btn" onclick="sendChatMessage()">
+                <i class="fas fa-paper-plane"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- Footer Component -->
+    <div id="footer-container"></div>
+
+    <!-- Scripts -->
+    <script src="jss.js"></script>
+    <script>
+        // Gemini API Configuration
+        const GEMINI_API_KEY = 'AIzaSyBGM2Ku7mRFYn0LAQuGIMA4UVyeWe-MyVI';
+        const GEMINI_API_URL = 'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent';
+
+        // Elements
+        const mainInterface = document.querySelector('.ai-page-wrapper');
+        const chatInterface = document.getElementById('ai-chat-interface');
+        const chatMessages = document.getElementById('ai-chat-messages');
+        const chatInput = document.getElementById('ai-chat-input');
+        const chatInputChat = document.getElementById('ai-chat-input-chat');
+        const hiddenSuggestions = document.getElementById('ai-hidden-suggestions');
+        const topicsDropdown = document.getElementById('ai-topics-dropdown');
+
+        // Toggle more suggestions
+        function toggleMoreSuggestions() {
+            hiddenSuggestions.classList.toggle('show');
+        }
+
+        // Toggle topics dropdown
+        function toggleTopics() {
+            topicsDropdown.classList.toggle('show');
+        }
+
+        // Close topics dropdown when clicking outside
+        document.addEventListener('click', function(event) {
+            if (!event.target.closest('.ai-topics-section')) {
+                topicsDropdown.classList.remove('show');
+            }
+        });
+
+        // Ask topic question
+        function askTopic(topic) {
+            topicsDropdown.classList.remove('show');
+            askQuestion(`Tell me about ${topic}`);
+        }
+
+        // Show chat interface
+        function showChatInterface() {
+            mainInterface.style.display = 'none';
+            chatInterface.style.display = 'flex';
+            chatInputChat.focus();
+        }
+
+        // Show main interface
+        function showMainInterface() {
+            chatInterface.style.display = 'none';
+            mainInterface.style.display = 'flex';
+            chatInput.focus();
+        }
+
+        // Ask question from suggestions
+        function askQuestion(question) {
+            showChatInterface();
+            processMessage(question);
+        }
+
+        // Send message from main input
+        function sendMessage(customMessage = null) {
+            const message = customMessage || chatInput.value.trim();
+            if (!message) return;
+
+            showChatInterface();
+            processMessage(message);
+            chatInput.value = '';
+        }
+
+        // Send message from chat input
+        function sendChatMessage() {
+            const message = chatInputChat.value.trim();
+            if (!message) return;
+
+            processMessage(message);
+            chatInputChat.value = '';
+        }
+
+        // Show AI thinking indicator
+        function showThinkingIndicator() {
+            const thinkingDiv = document.createElement('div');
+            thinkingDiv.className = 'ai-thinking';
+            thinkingDiv.id = 'ai-thinking-indicator';
+            thinkingDiv.innerHTML = `
+                <div class="ai-thinking-dots">
+                    <div class="ai-thinking-dot"></div>
+                    <div class="ai-thinking-dot"></div>
+                    <div class="ai-thinking-dot"></div>
+                </div>
+                <div class="ai-thinking-text">AI is thinking...</div>
+            `;
+            chatMessages.appendChild(thinkingDiv);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+
+        // Hide AI thinking indicator
+        function hideThinkingIndicator() {
+            const thinkingIndicator = document.getElementById('ai-thinking-indicator');
+            if (thinkingIndicator) {
+                thinkingIndicator.remove();
+            }
+        }
+
+        // Process message and generate response
+        async function processMessage(message) {
+            // Add user message
+            addMessage(message, 'user');
+
+            // Show thinking indicator
+            showThinkingIndicator();
+
+            try {
+                // Generate AI response
+                const aiResponse = await generateAIResponse(message);
+                
+                // Hide thinking indicator
+                hideThinkingIndicator();
+                
+                // Add AI response
+                addMessage(aiResponse, 'assistant');
+            } catch (error) {
+                console.error('Error:', error);
+                
+                // Hide thinking indicator
+                hideThinkingIndicator();
+                
+                addMessage("I'm sorry, I encountered an error. Please try again!", 'assistant');
+            }
+        }
+
+        // Add message to chat
+        function addMessage(text, type) {
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `ai-message ${type}`;
+            messageDiv.textContent = text;
+            chatMessages.appendChild(messageDiv);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+
+        // Generate AI response using Gemini API
+        async function generateAIResponse(userMessage) {
+            try {
+                const prompt = `You are a helpful AI assistant for CraftGallery, a website showcasing Malaysian handmade crafts and artisans. 
+
+Website Information:
+- CraftGallery is a platform that showcases traditional Malaysian handicrafts
+- Features include: Gallery of crafts, Artisan profiles, Tutorials, Events, Reviews, Contact information
+- The website promotes Malaysian cultural heritage and craftsmanship
+
+User Question: ${userMessage}
+
+Please provide a helpful, informative response that:
+1. Answers the user's question about CraftGallery or Malaysian crafts
+2. Is friendly and engaging
+3. Keeps responses concise but informative
+4. If asked about general topics, provide helpful information
+5. Always mention how they can explore more on the website
+
+Response:`;
+
+                const response = await fetch(`${GEMINI_API_URL}?key=${GEMINI_API_KEY}`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        contents: [{
+                            parts: [{
+                                text: prompt
+                            }]
+                        }]
+                    })
+                });
+
+                const data = await response.json();
+                
+                if (data.candidates && data.candidates[0] && data.candidates[0].content) {
+                    return data.candidates[0].content.parts[0].text;
+                } else {
+                    return "I apologize, but I'm having trouble generating a response right now. Please try asking your question again or explore our website directly to learn more about CraftGallery and Malaysian crafts!";
+                }
+            } catch (error) {
+                console.error('Error calling Gemini API:', error);
+                return "I'm sorry, I'm experiencing some technical difficulties. Please try again later or explore our website directly to learn more about CraftGallery and Malaysian crafts!";
+            }
+        }
+
+        // Enter key handlers
+        chatInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                sendMessage();
+            }
+        });
+
+        chatInputChat.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                sendChatMessage();
+            }
+        });
+
+        // Auto-focus input when page loads
+        setTimeout(() => chatInput.focus(), 500);
+    </script>
+</body>
+</html>

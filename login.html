@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - CraftGallery</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap');
+
+        :root {
+            --primary-color: #8b7355;
+            --accent-color: #d4af37;
+            --light-color: #f8f6f3;
+            --text-primary: #3d3d3d;
+            --text-secondary: #6b6b6b;
+            --gradient-hero: linear-gradient(135deg, #8b7355 0%, #4a7c59 50%, #6b5b47 100%);
+            --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+            --radius-xl: 1rem;
+            --radius-2xl: 1.5rem;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: var(--gradient-hero);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .login-container {
+            position: relative;
+            z-index: 1;
+            background-color: var(--light-color);
+            padding: 45px 55px;
+            border-radius: var(--radius-2xl);
+            box-shadow: var(--shadow-xl);
+            width: 100%;
+            max-width: 420px;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .login-title {
+            font-size: 26px;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 35px;
+            letter-spacing: 1.5px;
+        }
+
+        .form-group {
+            margin-bottom: 22px;
+            text-align: left;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 16px;
+            border: 1px solid #e0e0d5;
+            border-radius: var(--radius-xl);
+            background-color: #FFFFFF;
+            font-size: 15px;
+            color: var(--text-secondary);
+            transition: border-color 0.3s, box-shadow 0.3s;
+        }
+        
+        .form-input::placeholder {
+            color: #a8a8a8;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(139, 115, 85, 0.15);
+        }
+
+        .options-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 35px;
+            font-size: 14px;
+        }
+
+        .options-container a {
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .options-container a:hover {
+            color: #6b5b47;
+        }
+
+        .login-button {
+            width: 100%;
+            padding: 16px;
+            border: none;
+            border-radius: var(--radius-xl);
+            background-color: var(--primary-color);
+            color: #FFFFFF;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s, transform 0.2s;
+            box-shadow: 0 4px 15px rgba(139, 115, 85, 0.3);
+        }
+
+        .login-button:hover {
+            background-color: #6b5b47;
+            transform: translateY(-2px);
+        }
+        
+        .login-button:active {
+            transform: translateY(0);
+        }
+
+        /* Particle Animation */
+        .particle {
+            position: absolute;
+            border-radius: 50%;
+            pointer-events: none;
+            animation: magicalFloat 12s infinite ease-in-out;
+        }
+        .sparkle {
+            width: 3px;
+            height: 3px;
+            background: radial-gradient(circle, var(--accent-color), #f39c12);
+            box-shadow: 0 0 8px var(--accent-color), 0 0 15px #f39c12;
+        }
+        @keyframes magicalFloat {
+            0% { transform: translateY(100vh) translateX(0) scale(0); opacity: 0; }
+            10% { opacity: 1; transform: translateY(90vh) translateX(20px) scale(1); }
+            50% { transform: translateY(50vh) translateX(-30px) scale(1.2); }
+            90% { opacity: 1; transform: translateY(10vh) translateX(40px) scale(.8); }
+            100% { transform: translateY(-10vh) translateX(0) scale(0); opacity: 0; }
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="login-container">
+        <h1 class="login-title">LOGIN</h1>
+        <form id="login-form">
+            <div class="form-group">
+                <input type="email" id="email" class="form-input" placeholder="Email" required>
+            </div>
+            <div class="form-group">
+                <input type="password" id="password" class="form-input" placeholder="Password" required>
+            </div>
+            <div class="options-container">
+                <a href="#" id="forgot">Forgot password?</a>
+                <a href="signup.html">Sign Up</a>
+            </div>
+            <button type="submit" id="login-button" class="login-button">Sign In</button>
+        </form>
+    </div>
+
+    <script>
+        function hashLite(str){ try { return btoa(unescape(encodeURIComponent(str))); } catch(_) { return str; } }
+        document.getElementById('login-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const email = document.getElementById('email').value.trim();
+            const pass = document.getElementById('password').value.trim();
+
+            if (!email || !pass) {
+                alert('Please fill in all fields');
+                return;
+            }
+
+            const btn = document.getElementById('login-button');
+            btn.textContent = 'Signing in...';
+            btn.disabled = true;
+
+            setTimeout(() => {
+                try {
+                    const usersRaw = localStorage.getItem('cg_users');
+                    const users = usersRaw ? JSON.parse(usersRaw) : {};
+                    const key = email.toLowerCase();
+                    const user = users[key];
+                    if (!user || user.password !== hashLite(pass)) {
+                        alert('Invalid email or password');
+                        btn.textContent = 'Sign In';
+                        btn.disabled = false;
+                        return;
+                    }
+                    sessionStorage.setItem('cg_auth', '1');
+                    sessionStorage.setItem('cg_username', user.name || key);
+                    const next = sessionStorage.getItem('cg_redirect') || 'index.html';
+                    window.location.replace(next);
+                } catch (err) {
+                    console.error('Storage error', err);
+                    alert('Unable to access saved credentials.');
+                    btn.textContent = 'Sign In';
+                    btn.disabled = false;
+                }
+            }, 800);
+        });
+
+        // Simple forgot password notice
+        document.getElementById('forgot').addEventListener('click', function(e){
+            e.preventDefault();
+            alert('Forgot password demo: Please create a new account on the Sign Up page.');
+        });
+
+        // Particle animation script
+        function createSparkle() {
+            const particle = document.createElement('div');
+            particle.className = 'particle sparkle';
+            particle.style.left = Math.random() * window.innerWidth + 'px';
+            particle.style.animationDelay = Math.random() * 12 + 's';
+            particle.style.animationDuration = (Math.random() * 6 + 6) + 's';
+            document.body.appendChild(particle);
+            setTimeout(() => {
+                particle.remove();
+            }, 12000);
+        }
+        setInterval(createSparkle, 200);
+    </script>
+
+</body>
+</html>

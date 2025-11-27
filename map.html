@@ -1,0 +1,1283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CraftGallery - Interactive Artisan Map</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+    
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""/>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.4.1/dist/MarkerCluster.css" />
+    <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.4.1/dist/MarkerCluster.Default.css" />
+    
+    <link rel="stylesheet" href="style.css">
+    
+    <style>
+        /* Enhanced map page styles */
+        .map-hero {
+            background: var(--gradient-hero);
+            position: relative;
+            overflow: hidden;
+            padding: 8rem 0 6rem;
+        }
+        
+        .map-hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grain" width="100" height="100" patternUnits="userSpaceOnUse"><circle cx="25" cy="25" r="1" fill="rgba(255,255,255,0.1)"/><circle cx="75" cy="75" r="1" fill="rgba(255,255,255,0.1)"/><circle cx="50" cy="10" r="0.5" fill="rgba(255,255,255,0.1)"/><circle cx="10" cy="60" r="0.5" fill="rgba(255,255,255,0.1)"/><circle cx="90" cy="40" r="0.5" fill="rgba(255,255,255,0.1)"/></pattern></defs><rect width="100" height="100" fill="url(%23grain)"/></svg>');
+            opacity: 0.3;
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+        
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.8rem;
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            margin-bottom: 2rem;
+            color: white;
+            font-weight: 500;
+        }
+        
+        .hero-badge i {
+            font-size: 1.4rem;
+            color: var(--accent-color);
+        }
+        
+        .map-hero h1 {
+            font-size: 4.8rem;
+            font-weight: 800;
+            color: white;
+            margin-bottom: 2rem;
+            line-height: 1.1;
+            text-shadow: 0 4px 20px rgba(0,0,0,0.3);
+        }
+        
+        .map-hero p {
+            font-size: 2rem;
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 3rem;
+            line-height: 1.6;
+        }
+        
+        .hero-stats {
+            display: flex;
+            gap: 3rem;
+        }
+        
+        .stat-item {
+            text-align: center;
+            color: white;
+        }
+        
+        .stat-number {
+            font-size: 3.6rem;
+            font-weight: 800;
+            color: #ffd700;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.3);
+        }
+        
+        .stat-label {
+            font-size: 1.4rem;
+            opacity: 0.9;
+            margin-top: 0.5rem;
+        }
+        
+        .floating-elements {
+            position: relative;
+            height: 400px;
+        }
+        
+        .floating-element {
+            position: absolute;
+            width: 80px;
+            height: 80px;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        .floating-element i {
+            font-size: 2.4rem;
+            color: #ffd700;
+        }
+        
+        .element-1 {
+            top: 20%;
+            left: 20%;
+            animation-delay: 0s;
+        }
+        
+        .element-2 {
+            top: 60%;
+            right: 30%;
+            animation-delay: 2s;
+        }
+        
+        .element-3 {
+            bottom: 20%;
+            left: 40%;
+            animation-delay: 4s;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(5deg); }
+        }
+        
+        .map-section {
+            padding: 6rem 0;
+            background: var(--light-color);
+        }
+        
+        .map-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+        
+        .map-header h2 {
+            font-size: 3.6rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 1.5rem;
+        }
+        
+        .map-header p {
+            font-size: 1.8rem;
+            color: var(--text-secondary);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .map-controls {
+            background: white;
+            padding: 3rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+            margin-bottom: 3rem;
+        }
+        
+        .control-group {
+            display: flex;
+            gap: 2rem;
+            margin-bottom: 3rem;
+            flex-wrap: wrap;
+        }
+        
+        .locate-btn {
+            background: var(--gradient-accent);
+            border: none;
+            padding: 1.5rem 3rem;
+            border-radius: 50px;
+            color: white;
+            font-weight: 600;
+            font-size: 1.6rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            box-shadow: var(--shadow-md);
+        }
+        
+        .locate-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 35px rgba(102, 126, 234, 0.4);
+        }
+        
+        .search-container {
+            flex: 1;
+            min-width: 300px;
+            position: relative;
+        }
+        
+        .search-icon {
+            position: absolute;
+            left: 2rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #94a3b8;
+            font-size: 1.8rem;
+        }
+        
+        .search-input {
+            width: 100%;
+            padding: 1.5rem 2rem 1.5rem 5rem;
+            border: 2px solid #e2e8f0;
+            border-radius: 50px;
+            font-size: 1.6rem;
+            transition: all 0.3s ease;
+            background: white;
+        }
+        
+        .search-input:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+        
+        .filter-controls h3 {
+            font-size: 2rem;
+            font-weight: 600;
+            color: #1e293b;
+            margin-bottom: 2rem;
+        }
+        
+        .filter-buttons {
+            display: flex;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+        }
+        
+        .filter-btn {
+            padding: 1.2rem 2.4rem;
+            border: 2px solid #e2e8f0;
+            border-radius: 50px;
+            background: white;
+            color: #64748b;
+            font-weight: 500;
+            font-size: 1.4rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+        
+        .filter-btn:hover,
+        .filter-btn.active {
+            border-color: #667eea;
+            background: #667eea;
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.3);
+        }
+        
+        .map-container {
+            position: relative;
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+        }
+        
+        .artisan-map {
+            width: 100%;
+            height: 600px;
+            z-index: 1;
+        }
+        
+        .map-legend {
+            position: absolute;
+            top: 2rem;
+            right: 2rem;
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.15);
+            z-index: 1000;
+            max-width: 250px;
+            border: 1px solid #e2e8f0;
+        }
+        
+        .map-legend h4 {
+            font-size: 1.6rem;
+            font-weight: 600;
+            color: #1e293b;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+        
+        .legend-items {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+        
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            font-size: 1.4rem;
+            color: #64748b;
+        }
+        
+        .legend-color {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            border: 2px solid white;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        
+        .legend-color.pottery { background-color: #e67e22; }
+        .legend-color.weaving { background-color: #3498db; }
+        .legend-color.batik { background-color: #9b59b6; }
+        .legend-color.woodworking { background-color: #8d6e63; }
+        .legend-color.jewelry { background-color: #f1c40f; }
+        .legend-color.kite { background-color: #e74c3c; }
+        .legend-color.traditional-art { background-color: #16a085; }
+        .legend-color.metalwork { background-color: #95a5a6; }
+        
+        .artisans-list-section {
+            padding: 8rem 0;
+            background: white;
+        }
+        
+        .section-header {
+            text-align: center;
+            margin-bottom: 5rem;
+        }
+        
+        .section-header h2 {
+            font-size: 3.6rem;
+            font-weight: 700;
+            color: #1e293b;
+            margin-bottom: 1.5rem;
+        }
+        
+        .section-header p {
+            font-size: 1.8rem;
+            color: #64748b;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .artisans-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 3rem;
+        }
+        
+        .artisan-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            border: 1px solid #e2e8f0;
+        }
+        
+        .artisan-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+        }
+        
+        .artisan-image {
+            position: relative;
+            height: 200px;
+            overflow: hidden;
+        }
+        
+        .artisan-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+        
+        .artisan-card:hover .artisan-image img {
+            transform: scale(1.1);
+        }
+        
+        .artisan-category {
+            position: absolute;
+            top: 1.5rem;
+            right: 1.5rem;
+            background: rgba(102, 126, 234, 0.9);
+            color: white;
+            padding: 0.5rem 1.5rem;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            font-weight: 500;
+            text-transform: capitalize;
+        }
+        
+        .artisan-info {
+            padding: 2.5rem;
+        }
+        
+        .artisan-info h3 {
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: #1e293b;
+            margin-bottom: 1rem;
+        }
+        
+        .artisan-specialty {
+            font-size: 1.6rem;
+            color: #667eea;
+            margin-bottom: 1.5rem;
+            font-weight: 500;
+        }
+        
+        .artisan-location {
+            font-size: 1.4rem;
+            color: #64748b;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+        
+        .artisan-description {
+            font-size: 1.5rem;
+            color: #64748b;
+            line-height: 1.6;
+            margin-bottom: 2rem;
+        }
+        
+        .cta-section {
+            padding: 8rem 0;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .cta-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="dots" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="10" cy="10" r="1" fill="rgba(255,255,255,0.1)"/></pattern></defs><rect width="100" height="100" fill="url(%23dots)"/></svg>');
+            opacity: 0.3;
+        }
+        
+        .cta-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            color: white;
+        }
+        
+        .cta-content h2 {
+            font-size: 4rem;
+            font-weight: 700;
+            margin-bottom: 2rem;
+        }
+        
+        .cta-content p {
+            font-size: 2rem;
+            margin-bottom: 3rem;
+            opacity: 0.9;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .cta-buttons {
+            display: flex;
+            gap: 2rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        
+        .btn {
+            padding: 1.5rem 3rem;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1.6rem;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 1rem;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+        
+        .btn-primary {
+            background: white;
+            color: #667eea;
+            border-color: white;
+        }
+        
+        .btn-primary:hover {
+            background: transparent;
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(255,255,255,0.3);
+        }
+        
+        .btn-secondary {
+            background: transparent;
+            color: white;
+            border-color: white;
+        }
+        
+        .btn-secondary:hover {
+            background: white;
+            color: #667eea;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(255,255,255,0.3);
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .hero-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+                gap: 3rem;
+            }
+            
+            .map-hero h1 {
+                font-size: 3.6rem;
+            }
+            
+            .hero-stats {
+                justify-content: center;
+            }
+            
+            .control-group {
+                flex-direction: column;
+            }
+            
+            .search-container {
+                min-width: auto;
+            }
+            
+            .filter-buttons {
+                justify-content: center;
+            }
+            
+            .cta-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .btn {
+                width: 100%;
+                max-width: 300px;
+                justify-content: center;
+            }
+        }
+        
+        /* Custom map marker styles */
+        .custom-marker {
+            background: white;
+            border-radius: 50%;
+            border: 3px solid #667eea;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #667eea;
+            font-weight: bold;
+            font-size: 14px;
+        }
+        
+        .custom-marker.pottery { border-color: #e67e22; color: #e67e22; }
+        .custom-marker.weaving { border-color: #3498db; color: #3498db; }
+        .custom-marker.batik { border-color: #9b59b6; color: #9b59b6; }
+        .custom-marker.woodworking { border-color: #8d6e63; color: #8d6e63; }
+        .custom-marker.jewelry { border-color: #f1c40f; color: #f1c40f; }
+        .custom-marker.kite { border-color: #e74c3c; color: #e74c3c; }
+        .custom-marker.traditional-art { border-color: #16a085; color: #16a085; }
+        .custom-marker.metalwork { border-color: #95a5a6; color: #95a5a6; }
+    </style>
+</head>
+<body>
+    <!-- Navigation Component -->
+    <div id="navigation-container"></div>
+
+    <!-- Main Content -->
+    <main id="main-content">
+        <!-- Hero Section -->
+        <section class="map-hero">
+            <div class="container">
+                <div class="hero-content">
+                    <div class="hero-text">
+                        <div class="hero-badge">
+                            <i class="fas fa-map-pin"></i>
+                            <span>Interactive Map</span>
+                        </div>
+                        <h1>Discover Malaysian Artisans</h1>
+                        <p>Find talented craftsmen and traditional artists across Malaysia. Explore their locations, specialties, and unique creations.</p>
+                        <div class="hero-stats">
+                            <div class="stat-item">
+                                <div class="stat-number">14</div>
+                                <div class="stat-label">Artisans</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-number">9</div>
+                                <div class="stat-label">Categories</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-number">8</div>
+                                <div class="stat-label">States</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="hero-visual">
+                        <div class="floating-elements">
+                            <div class="floating-element element-1">
+                                <i class="fas fa-palette"></i>
+                            </div>
+                            <div class="floating-element element-2">
+                                <i class="fas fa-vase"></i>
+                            </div>
+                            <div class="floating-element element-3">
+                                <i class="fas fa-tshirt"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Map Section -->
+        <section class="map-section">
+            <div class="container">
+                <div class="map-header">
+                    <h2>Interactive Artisan Map</h2>
+                    <p>Click on markers to discover artisan details and locations</p>
+                </div>
+                
+                <div class="map-controls">
+                    <div class="control-group">
+                        <button id="find-near-me" class="locate-btn">
+                            <i class="fas fa-location-arrow"></i> 
+                            <span>Find Artisans Near Me</span>
+                        </button>
+                        <div class="search-container">
+                            <i class="fas fa-search search-icon"></i>
+                            <input type="text" id="search-location" placeholder="Search for artisans or locations..." class="search-input">
+                        </div>
+                    </div>
+                    
+                    <div class="filter-controls">
+                        <h3>Filter by Category</h3>
+                        <div class="filter-buttons">
+                            <button class="filter-btn active" data-category="all">
+                                <i class="fas fa-border-all"></i> All
+                            </button>
+                            <button class="filter-btn" data-category="pottery">
+                                <i class="fas fa-vase"></i> Pottery
+                            </button>
+                            <button class="filter-btn" data-category="weaving">
+                                <i class="fas fa-vector-square"></i> Weaving
+                            </button>
+                            <button class="filter-btn" data-category="batik">
+                                <i class="fas fa-tshirt"></i> Batik
+                            </button>
+                            <button class="filter-btn" data-category="woodworking">
+                                <i class="fas fa-tree"></i> Woodworking
+                            </button>
+                            <button class="filter-btn" data-category="jewelry">
+                                <i class="fas fa-gem"></i> Jewelry
+                            </button>
+                            <button class="filter-btn" data-category="kite">
+                                <i class="fas fa-wind"></i> Kite Making
+                            </button>
+                            <button class="filter-btn" data-category="traditional-art">
+                                <i class="fas fa-mask"></i> Traditional Arts
+                            </button>
+                            <button class="filter-btn" data-category="metalwork">
+                                <i class="fas fa-hammer"></i> Metalwork
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="map-container">
+                    <div id="artisan-map" class="artisan-map"></div>
+                    <div class="map-legend">
+                        <h4><i class="fas fa-info-circle"></i> Map Legend</h4>
+                        <div class="legend-items">
+                            <div class="legend-item">
+                                <span class="legend-color pottery"></span>
+                                <span>Pottery</span>
+                            </div>
+                            <div class="legend-item">
+                                <span class="legend-color weaving"></span>
+                                <span>Weaving</span>
+                            </div>
+                            <div class="legend-item">
+                                <span class="legend-color batik"></span>
+                                <span>Batik</span>
+                            </div>
+                            <div class="legend-item">
+                                <span class="legend-color woodworking"></span>
+                                <span>Woodworking</span>
+                            </div>
+                            <div class="legend-item">
+                                <span class="legend-color jewelry"></span>
+                                <span>Jewelry</span>
+                            </div>
+                            <div class="legend-item">
+                                <span class="legend-color kite"></span>
+                                <span>Kite Making</span>
+                            </div>
+                            <div class="legend-item">
+                                <span class="legend-color traditional-art"></span>
+                                <span>Traditional Arts</span>
+                            </div>
+                            <div class="legend-item">
+                                <span class="legend-color metalwork"></span>
+                                <span>Metalwork</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Artisans List -->
+        <section class="artisans-list-section">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Artisans in Your Area</h2>
+                    <p>Discover talented craftsmen and their unique creations</p>
+                </div>
+                <div class="artisans-list" id="artisans-list">
+                    <!-- Artisans list will be populated by JavaScript -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Call to Action -->
+        <section class="cta-section">
+            <div class="container">
+                <div class="cta-content">
+                    <h2>Support Local Artisans</h2>
+                    <p>Help preserve Malaysia's rich cultural heritage by supporting local craftsmen and their traditional arts.</p>
+                    <div class="cta-buttons">
+                        <a href="artisans.html" class="btn btn-primary">
+                            <i class="fas fa-users"></i> View All Artisans
+                        </a>
+                        <a href="gallery.html" class="btn btn-secondary">
+                            <i class="fas fa-images"></i> Browse Gallery
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer Component -->
+    <div id="footer-container"></div>
+
+    <!-- Scripts -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+    <script src="https://unpkg.com/leaflet.markercluster@1.4.1/dist/leaflet.markercluster.js"></script>
+
+    <script src="jss.js"></script>
+    
+    <!-- Enhanced Map Script -->
+    <script>
+        // Artisan data - Updated to match artisans.html exactly
+        const artisans = [
+            {
+                id: 1,
+                name: "Ruwaida Baharudin",
+                specialty: "Wood Carving Master",
+                category: "woodworking",
+                state: "Selangor",
+                address: "Shah Alam, Selangor, Malaysia",
+                description: "A Malaysian woodcarver with over 10 years of experience, recognized for her contributions to the art form and dedication to preserving traditional carving techniques.",
+                lat: 3.1390,
+                lng: 101.6869,
+                image: "./ruwaida baharudin.jpg"
+            },
+            {
+                id: 2,
+                name: "Toh Puan Dato' Seri Hajjah Dr. Aishah Ong",
+                specialty: "Batik & Songket",
+                category: "batik",
+                state: "Kuala Lumpur",
+                address: "Kuala Lumpur, Malaysia",
+                description: "While better known as a patron of crafts, she's closely associated with promoting Malaysian artisans, especially in batik and songket. Her influence has elevated artisans like those from Yayasan Tuanku Nur Zahirah, making their work iconic.",
+                lat: 3.1390,
+                lng: 101.6869,
+                image: "./artisan_2.jpg"
+            },
+            {
+                id: 3,
+                name: "Pak Shafie",
+                specialty: "Kite Making",
+                category: "kite",
+                state: "Kelantan",
+                address: "Kelantan, Malaysia",
+                description: "Known for crafting traditional 'Wau' kites, especially the Wau Bulan. He's been making these intricate, colorful kites by hand for decades along the east coast. His workshop in Kelantan is a cultural landmark, and he's often featured in tourism promotions.",
+                lat: 6.1333,
+                lng: 102.2486,
+                image: "./artisan_3.jpg"
+            },
+            {
+                id: 4,
+                name: "Tengku Marina Ibrahim",
+                specialty: "Weaving & Songket",
+                category: "weaving",
+                state: "Sarawak",
+                address: "Sarawak, Malaysia",
+                description: "She's a master songket weaver preserving the art of weaving gold-threaded textiles. Her hands-on work with Tanoti's artisans has revived this royal craft, and she's frequently photographed at workshops or exhibitions in Kuching.",
+                lat: 1.5535,
+                lng: 110.3593,
+                image: "./artisan_4.jpg"
+            },
+            {
+                id: 5,
+                name: "Rozana Musa",
+                specialty: "Ceramic Artist",
+                category: "pottery",
+                state: "Melaka",
+                address: "Melaka, Malaysia",
+                description: "Her minimalist yet functional pieces reflect a modern take on traditional pottery. She's active in the craft community, and her works are often showcased (and pictured) in Malaysian art and dining circles.",
+                lat: 2.1896,
+                lng: 102.2501,
+                image: "./artisan_5.jpg"
+            },
+            {
+                id: 6,
+                name: "Lee Chee Cheng",
+                specialty: "Furniture Craftsman",
+                category: "woodworking",
+                state: "Penang",
+                address: "Penang, Malaysia",
+                description: "Known for carving traditional Chinese signboards with Jelutong wood and gold leaf. Based at Sung Dynasty Wood Carving on Carnavon Street, his meticulous craft is a dying art, and he's been featured in heritage articles with clear images of him at work.",
+                lat: 5.4141,
+                lng: 100.3288,
+                image: "./artisan_6.jpg"
+            },
+            {
+                id: 7,
+                name: "Norhaiza Noordin",
+                specialty: "Shadow Puppets",
+                category: "traditional-art",
+                state: "Kelantan",
+                address: "Kelantan, Malaysia",
+                description: "A dedicated shadow puppet craftsman from Kelantan who has modernized traditional wayang kulit patterns. His intricate carvings preserve Malaysian cultural heritage while making the art form accessible to new generations.",
+                lat: 6.1333,
+                lng: 102.2486,
+                image: "./artisan_7.jpg"
+            },
+            {
+                id: 8,
+                name: "Asmah Ismail",
+                specialty: "Pandan Weaving",
+                category: "weaving",
+                state: "Sarawak",
+                address: "Sarawak, Malaysia",
+                description: "A renowned pandan weaver from Sarawak who transforms this versatile leaf into exquisite mats, baskets, and decorative items. Her commitment to sustainable crafts has inspired a revival of interest in this traditional skill.",
+                lat: 1.5535,
+                lng: 110.3593,
+                image: "./artisan_8.jpg"
+            },
+            {
+                id: 9,
+                name: "Mohd Daud bin Yusoff (Pak Daud)",
+                specialty: "Silversmith",
+                category: "jewelry",
+                state: "Kelantan",
+                address: "Kota Bharu, Kelantan, Malaysia",
+                description: "A master silversmith from Kelantan who blends traditional Malay motifs with contemporary designs. His intricate filigree work has been featured in international exhibitions, bringing global attention to Malaysian metalcraft.",
+                lat: 6.1333,
+                lng: 102.2486,
+                image: "./artisan_9.jpg"
+            },
+            {
+                id: 10,
+                name: "Siti Zainon Ismail",
+                specialty: "Batik Artist",
+                category: "batik",
+                state: "Terengganu",
+                address: "Terengganu, Malaysia",
+                description: "An accomplished batik artist, cultural anthropologist, and writer from Terengganu. Her innovative designs incorporate traditional elements with abstract forms, creating a unique aesthetic that has transformed contemporary Malaysian batik.",
+                lat: 5.3302,
+                lng: 103.1408,
+                image: "./artisan_10.jpg"
+            },
+            {
+                id: 11,
+                name: "Haja Mohideen Mohammed Shariff",
+                specialty: "Songkok Making",
+                category: "traditional-art",
+                state: "Penang",
+                address: "Penang, Malaysia",
+                description: "At 69, Haja Mohideen is one of the last traditional songkok makers in Penang, handcrafting these Malay headgear pieces since 1974. His family legacy (started by his father in 1936) includes making songkoks for notable figures like the Raja of Perlis and Tun Dr. Mahathir.",
+                lat: 5.4141,
+                lng: 100.3288,
+                image: "./artisan_11.jpg"
+            },
+            {
+                id: 12,
+                name: "Nik Rashiddin Nik Hussein",
+                specialty: "Woodcarving",
+                category: "woodworking",
+                state: "Kelantan",
+                address: "Kelantan, Malaysia",
+                description: "A master woodcarver from Kelantan known for his exquisite carvings of traditional house components, furniture, and decorative items. His legacy lives on through his students who continue to preserve the Malay woodcarving tradition.",
+                lat: 6.1333,
+                lng: 102.2486,
+                image: "./artisan_12.jpg"
+            },
+            {
+                id: 13,
+                name: "Abdul Rahman Abu Bakar (Pak Rahman)",
+                specialty: "Kite Making",
+                category: "kite",
+                state: "Kelantan",
+                address: "Kelantan, Malaysia",
+                description: "Known for crafting the Wau Bulan, a crescent moon-shaped kite that's a national symbol of Malaysia. His intricate designs, often featuring vibrant floral patterns, are celebrated at cultural festivals and competitions across the country.",
+                lat: 6.1333,
+                lng: 102.2486,
+                image: "./artisan_13.jpg"
+            },
+            {
+                id: 14,
+                name: "Hamir Soib",
+                specialty: "Ceramics",
+                category: "pottery",
+                state: "Selangor",
+                address: "Selangor, Malaysia",
+                description: "A contemporary ceramic artist known for his innovative approach to traditional pottery techniques, creating both functional and artistic pieces that reflect modern Malaysian aesthetics.",
+                lat: 3.1390,
+                lng: 101.6869,
+                image: "./artisan_14.jpg"
+            }
+        ];
+
+        // Map functionality
+        let map, markerCluster, currentFilter = 'all';
+        let markers = [];
+
+        // Initialize map when page loads
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('DOM loaded, starting map initialization...');
+            
+            // Wait a bit for everything to be ready
+            setTimeout(() => {
+                initializeMap();
+                setupEventListeners();
+                populateArtisansList();
+            }, 100);
+        });
+
+        function initializeMap() {
+            try {
+                console.log('Initializing map...');
+                
+                // Check if map container exists
+                const mapContainer = document.getElementById('artisan-map');
+                if (!mapContainer) {
+                    console.error('Map container not found!');
+                    return;
+                }
+                console.log('Map container found:', mapContainer);
+                
+                // Initialize map centered on Malaysia
+                map = L.map('artisan-map').setView([4.2105, 101.9758], 7);
+                console.log('Map created:', map);
+                
+                // Add tile layer
+                L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+                    maxZoom: 19
+                }).addTo(map);
+                console.log('Tile layer added');
+                
+                // Initialize marker cluster group
+                markerCluster = L.markerClusterGroup({
+                    showCoverageOnHover: false,
+                    maxClusterRadius: 50,
+                    iconCreateFunction: function(cluster) {
+                        return L.divIcon({
+                            html: `<div style="background: var(--gradient-primary); width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-weight: 600; border: 3px solid white; box-shadow: var(--shadow-md);">${cluster.getChildCount()}</div>`,
+                            className: 'custom-cluster-icon',
+                            iconSize: L.point(40, 40)
+                        });
+                    }
+                });
+                
+                map.addLayer(markerCluster);
+                console.log('Marker cluster added');
+                
+                // Add all markers initially
+                console.log('Adding markers for', artisans.length, 'artisans');
+                addMarkers(artisans);
+                
+                console.log('Map initialized successfully');
+                
+            } catch (error) {
+                console.error('Error initializing map:', error);
+            }
+        }
+
+        function createCustomIcon(artisan) {
+            const colors = {
+                pottery: '#e67e22',
+                weaving: '#3498db',
+                batik: '#9b59b6',
+                woodworking: '#8d6e63',
+                jewelry: '#f1c40f',
+                kite: '#e74c3c',
+                'traditional-art': '#16a085',
+                metalwork: '#95a5a6'
+            };
+            
+            return L.divIcon({
+                className: `custom-marker ${artisan.category}`,
+                html: `<div style="width: 40px; height: 40px; background: white; border-radius: 50%; border: 3px solid ${colors[artisan.category] || '#667eea'}; display: flex; align-items: center; justify-content: center; color: ${colors[artisan.category] || '#667eea'}; font-weight: bold; font-size: 14px;"><i class="fas fa-map-marker-alt"></i></div>`,
+                iconSize: [40, 40],
+                iconAnchor: [20, 20],
+                popupAnchor: [0, -20]
+            });
+        }
+
+        function addMarkers(filteredArtisans) {
+            console.log('Adding markers for', filteredArtisans.length, 'artisans');
+            
+            // Clear existing markers
+            markerCluster.clearLayers();
+            markers = [];
+            console.log('Cleared existing markers');
+            
+            // Add new markers
+            filteredArtisans.forEach((artisan, index) => {
+                console.log(`Creating marker ${index + 1} for ${artisan.name} at [${artisan.lat}, ${artisan.lng}]`);
+                
+                const marker = L.marker([artisan.lat, artisan.lng], {
+                    icon: createCustomIcon(artisan)
+                });
+                
+                // Create popup content
+                const popupContent = `
+                    <div style="max-width: 300px; padding: 0; border-radius: 15px; overflow: hidden;">
+                        <img src="${artisan.image}" alt="${artisan.name}" style="width: 100%; height: 160px; object-fit: cover;">
+                        <div style="padding: 15px; background: white;">
+                            <div style="font-weight: 600; font-size: 1.1rem; margin-bottom: 5px; color: #1e293b;">${artisan.name}</div>
+                            <div style="font-size: 0.9rem; color: #667eea; margin-bottom: 10px; display: flex; align-items: center; gap: 5px;">
+                                <i class="fas fa-${getCategoryIcon(artisan.category)}"></i>
+                                ${artisan.specialty}
+                            </div>
+                            <div style="font-size: 0.9rem; color: #64748b; margin-bottom: 10px;">
+                                <i class="fas fa-map-marker-alt"></i> ${artisan.address}
+                            </div>
+                            <p style="font-size: 0.9rem; color: #64748b; line-height: 1.4;">${artisan.description}</p>
+                        </div>
+                    </div>
+                `;
+                
+                marker.bindPopup(popupContent);
+                marker.addTo(markerCluster);
+                markers.push(marker);
+                console.log(`Marker ${index + 1} added successfully`);
+            });
+            
+            console.log('All markers added, total markers:', markers.length);
+            
+            // Fit map to show all markers
+            if (filteredArtisans.length > 0) {
+                const group = new L.featureGroup(markers);
+                map.fitBounds(group.getBounds().pad(0.1));
+                console.log('Map bounds adjusted to show all markers');
+            }
+        }
+
+        function getCategoryIcon(category) {
+            const icons = {
+                pottery: 'vase',
+                weaving: 'vector-square',
+                batik: 'tshirt',
+                woodworking: 'tree',
+                jewelry: 'gem',
+                kite: 'wind',
+                'traditional-art': 'mask',
+                metalwork: 'hammer'
+            };
+            return icons[category] || 'palette';
+        }
+
+        function filterMarkers(category) {
+            const filteredArtisans = category === 'all' ? artisans : artisans.filter(artisan => artisan.category === category);
+            addMarkers(filteredArtisans);
+        }
+
+        function setupEventListeners() {
+            // Filter buttons
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    // Remove active class from all buttons
+                    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+                    // Add active class to clicked button
+                    this.classList.add('active');
+                    
+                    const category = this.dataset.category;
+                    currentFilter = category;
+                    filterMarkers(category);
+                });
+            });
+
+            // Search functionality
+            const searchInput = document.getElementById('search-location');
+            let searchTimeout;
+            
+            searchInput.addEventListener('input', function() {
+                clearTimeout(searchTimeout);
+                searchTimeout = setTimeout(() => {
+                    const searchTerm = this.value.toLowerCase();
+                    
+                    if (searchTerm.length === 0) {
+                        filterMarkers(currentFilter);
+                        return;
+                    }
+                    
+                    const filteredArtisans = artisans.filter(artisan => 
+                        artisan.name.toLowerCase().includes(searchTerm) ||
+                        artisan.specialty.toLowerCase().includes(searchTerm) ||
+                        artisan.address.toLowerCase().includes(searchTerm) ||
+                        artisan.category.toLowerCase().includes(searchTerm)
+                    );
+                    
+                    addMarkers(filteredArtisans);
+                }, 300);
+            });
+
+            // Find near me functionality
+            const locateBtn = document.getElementById('find-near-me');
+            locateBtn.addEventListener('click', function() {
+                if (navigator.geolocation) {
+                    this.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Locating...';
+                    this.disabled = true;
+                    
+                    navigator.geolocation.getCurrentPosition(
+                        function(position) {
+                            const userLat = position.coords.latitude;
+                            const userLng = position.coords.longitude;
+                            
+                            // Center map on user location
+                            map.setView([userLat, userLng], 10);
+                            
+                            // Add user location marker
+                            const userMarker = L.marker([userLat, userLng], {
+                                icon: L.divIcon({
+                                    className: 'user-location-marker',
+                                    html: '<div style="width: 30px; height: 30px; background-color: #2ecc71; border-radius: 50%; border: 3px solid white; box-shadow: 0 0 15px rgba(0,0,0,0.3); display: flex; align-items: center; justify-content: center;"><i class="fas fa-user" style="color white; font-size: 12px;"></i></div>',
+                                    iconSize: [30, 30],
+                                    iconAnchor: [15, 15]
+                                })
+                            }).addTo(map);
+                            
+                            userMarker.bindPopup("<div style='text-align: center;'><strong>Your Location</strong></div>").openPopup();
+                            
+                            // Reset button
+                            locateBtn.innerHTML = '<i class="fas fa-location-arrow"></i> <span>Find Artisans Near Me</span>';
+                            locateBtn.disabled = false;
+                            
+                            // Remove user marker after 5 seconds
+                            setTimeout(() => {
+                                map.removeLayer(userMarker);
+                            }, 5000);
+                        },
+                        function(error) {
+                            alert("Unable to get your location. Please ensure location services are enabled.");
+                            console.error("Geolocation error:", error);
+                            
+                            // Reset button
+                            locateBtn.innerHTML = '<i class="fas fa-location-arrow"></i> <span>Find Artisans Near Me</span>';
+                            locateBtn.disabled = false;
+                        },
+                        {
+                            enableHighAccuracy: true,
+                            timeout: 10000,
+                            maximumAge: 0
+                        }
+                    );
+                } else {
+                    alert("Geolocation is not supported by your browser.");
+                }
+            });
+        }
+
+        function populateArtisansList() {
+            const artisansList = document.getElementById('artisans-list');
+            if (artisansList) {
+                artisansList.innerHTML = artisans.map(artisan => `
+                    <div class="artisan-card">
+                        <div class="artisan-image">
+                            <img src="${artisan.image}" alt="${artisan.name}" loading="lazy">
+                            <div class="artisan-category">${artisan.category.charAt(0).toUpperCase() + artisan.category.slice(1)}</div>
+                        </div>
+                        <div class="artisan-info">
+                            <h3>${artisan.name}</h3>
+                            <p class="artisan-specialty">${artisan.specialty}</p>
+                            <p class="artisan-location"><i class="fas fa-map-marker-alt"></i> ${artisan.address}</p>
+                            <p class="artisan-description">${artisan.description}</p>
+                            <a href="artisans.html" class="btn btn-primary">View Profile</a>
+                        </div>
+                    </div>
+                `).join('');
+            }
+        }
+        
+        // Fallback map initialization
+        window.addEventListener('load', function() {
+            setTimeout(function() {
+                if (!map) {
+                    console.log('Fallback map initialization...');
+                    try {
+                        const mapContainer = document.getElementById('artisan-map');
+                        if (mapContainer && typeof L !== 'undefined') {
+                            initializeMap();
+                        }
+                    } catch (error) {
+                        console.error('Fallback map initialization failed:', error);
+                    }
+                }
+            }, 1000);
+        });
+        
+        // Simple map test - ensure map loads
+        setTimeout(function() {
+            if (!map && typeof L !== 'undefined') {
+                console.log('Simple map test - creating basic map...');
+                try {
+                    const mapContainer = document.getElementById('artisan-map');
+                    if (mapContainer) {
+                        // Create a simple map
+                        const simpleMap = L.map('artisan-map').setView([4.2105, 101.9758], 7);
+                        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+                        }).addTo(simpleMap);
+                        
+                        // Add a simple marker
+                        L.marker([3.1390, 101.6869])
+                            .bindPopup('<b>Test Marker</b><br>Map is working!')
+                            .addTo(simpleMap);
+                        
+                        console.log('Simple map created successfully');
+                    }
+                } catch (error) {
+                    console.error('Simple map test failed:', error);
+                }
+            }
+        }, 2000);
+    </script>
+</body>
+</html>

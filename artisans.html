@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Meet the talented artisans of CraftGallery creating unique handmade crafts">
+    <meta name="keywords" content="artisans, craftspeople, handmade, traditional crafts">
+    <meta name="author" content="CraftGallery">
+    <title>CraftGallery - Artisans</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    
+
+</head>
+<body>
+    <!-- Skip to main content link for accessibility -->
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+    
+    <!-- Back to top button -->
+    <button id="back-to-top" class="back-to-top" aria-label="Back to top">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+    
+    <!-- Navigation Component -->
+    <div id="navigation-container"></div>
+
+    <!-- Hero Section -->
+    <section class="gallery-hero">
+        <div class="container">
+            <h1>Our Talented Artisans</h1>
+            <p>Discover the skilled craftspeople behind our unique creations and explore the rich cultural heritage of Malaysian craftsmanship.</p>
+        </div>
+    </section>
+
+    <main id="main-content" class="main-container">
+        <section class="filter-container" aria-labelledby="filter-heading">
+            <h2 id="filter-heading" class="filter-heading">
+                <i class="fas fa-filter"></i> Explore Our Artisans
+            </h2>
+            
+            <div class="search-container">
+                <input type="text" class="search-input" id="search-input" placeholder="Search by name, specialty, or location..." aria-label="Search artisans">
+                <span class="search-icon" aria-hidden="true">
+                    <i class="fas fa-search"></i>
+                </span>
+            </div>
+            
+            <div class="filter-buttons" role="radiogroup" aria-label="Filter artisans by category">
+                <button class="filter-btn active" data-filter="all" role="radio" aria-checked="true">
+                    <i class="fas fa-border-all"></i> All
+                </button>
+                <button class="filter-btn" data-filter="pottery" role="radio" aria-checked="false">
+                    <i class="fas fa-wine-glass"></i> Pottery
+                </button>
+                <button class="filter-btn" data-filter="weaving" role="radio" aria-checked="false">
+                    <i class="fas fa-th"></i> Weaving
+                </button>
+                <button class="filter-btn" data-filter="batik" role="radio" aria-checked="false">
+                    <i class="fas fa-palette"></i> Batik
+                </button>
+                <button class="filter-btn" data-filter="woodworking" role="radio" aria-checked="false">
+                    <i class="fas fa-tree"></i> Woodworking
+                </button>
+                <button class="filter-btn" data-filter="jewelry" role="radio" aria-checked="false">
+                    <i class="fas fa-gem"></i> Jewelry
+                </button>
+                <button class="filter-btn" data-filter="metalwork" role="radio" aria-checked="false">
+                    <i class="fas fa-hammer"></i> Metalwork
+                </button>
+                <button class="filter-btn" data-filter="kite" role="radio" aria-checked="false">
+                    <i class="fas fa-wind"></i> Kite Making
+                </button>
+            </div>
+        </section>
+
+        <!-- Featured Artisans Section -->
+        <section id="featured-artisans" class="featured-section">
+            <div class="section-header">
+                <h2 class="section-title">Featured Artisans</h2>
+                <p class="section-subtitle">Highlighting exceptional Malaysian craftspeople who have mastered traditional techniques and are preserving cultural heritage through their art.</p>
+            </div>
+            
+            <div class="artisans-grid" role="list">
+                <!-- Artisan 1: Ruwaida Baharudin -->
+                <div class="artisan-card woodworking" role="listitem" tabindex="0">
+                    <div class="artisan-image">
+                        <img src="./ruwaida baharudin.jpg" alt="Ruwaida Baharudin, a woman woodcarver working on a wooden sculpture" loading="eager">
+                        <div class="featured-badge">Featured</div>
+                    </div>
+                    <div class="artisan-details">
+                        <h3 class="artisan-name">Ruwaida Baharudin</h3>
+                        <div class="artisan-tags">
+                            <span class="artisan-tag">Woodworking</span>
+                            <span class="artisan-tag">Master Craftsperson</span>
+                        </div>
+                        <p class="artisan-bio">A Malaysian woodcarver with over 10 years of experience, recognized for her contributions to the art form and dedication to preserving traditional carving techniques.</p>
+                        <div class="artisan-meta">
+                            <span class="artisan-meta-item">
+                                <i class="fas fa-map-marker-alt"></i> Malaysia
+                            </span>
+                        </div>
+
+                        <a href="https://www.instagram.com/mieyda_/" class="view-profile-btn">Full View <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+                
+                <!-- Artisan 2: Toh Puan Dato' Seri Hajjah Dr. Aishah Ong -->
+                <div class="artisan-card batik" role="listitem" tabindex="0">
+                    <div class="artisan-image">
+                        <img src="./artisan_2.jpg" alt="Toh Puan Dato' Seri Hajjah Dr. Aishah Ong creating batik patterns on fabric" loading="eager">
+                        <div class="featured-badge">Featured</div>
+                    </div>
+                    <div class="artisan-details">
+                        <h3 class="artisan-name">Toh Puan Dato' Seri Hajjah Dr. Aishah Ong</h3>
+                        <div class="artisan-tags">
+                            <span class="artisan-tag">Batik</span>
+                            <span class="artisan-tag">Songket</span>
+                        </div>
+                        <p class="artisan-bio">While better known as a patron of crafts, she's closely associated with promoting Malaysian artisans, especially in batik and songket. Her influence has elevated artisans like those from Yayasan Tuanku Nur Zahirah, making their work iconic.</p>
+                        <div class="artisan-meta">
+                            <span class="artisan-meta-item">
+                                <i class="fas fa-map-marker-alt"></i> Kuala Lumpur, Malaysia
+                            </span>
+                        </div>
+
+                        <a href="#" class="view-profile-btn">Full View <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+                
+                <!-- Artisan 3: Pak Shafie -->
+                <div class="artisan-card kite" role="listitem" tabindex="0">
+                    <div class="artisan-image">
+                        <img src="./artisan_3.jpg" alt="A legendary kite maker from Kelantan" loading="eager">
+                        <div class="featured-badge">Featured</div>
+                    </div>
+                    <div class="artisan-details">
+                        <h3 class="artisan-name">Pak Shafie</h3>
+                        <div class="artisan-tags">
+                            <span class="artisan-tag">Kite Making</span>
+                            <span class="artisan-tag">Traditional Arts</span>
+                        </div>
+                        <p class="artisan-bio">Known for crafting traditional "Wau" kites, especially the Wau Bulan. He's been making these intricate, colorful kites by hand for decades along the east coast. His workshop in Kelantan is a cultural landmark, and he's often featured in tourism promotions.</p>
+                        <div class="artisan-meta">
+                            <span class="artisan-meta-item">
+                                <i class="fas fa-map-marker-alt"></i> Kelantan, Malaysia
+                            </span>
+                        </div>
+
+                        <a href="#" class="view-profile-btn">Full View <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- All Artisans Section -->
+        <section id="all-artisans" class="all-artisans-section">
+            <div class="section-header">
+                <h2 class="section-title">All Artisans</h2>
+                <p class="section-subtitle">Browse our complete collection of talented artisans from across Malaysia, each bringing unique skills and perspectives to their craft.</p>
+            </div>
+            
+            <div class="artisans-grid" role="list">
+                <!-- Artisan 4: Tengku Marina Ibrahim -->
+                <div class="artisan-card weaving" role="listitem" tabindex="0">
+                    <div class="artisan-image">
+                        <img src="./artisan_4.jpg" alt="The founder of Tanoti Crafts in Sarawak" loading="eager">
+                    </div>
+                    <div class="artisan-details">
+                        <h3 class="artisan-name">Tengku Marina Ibrahim</h3>
+                        <div class="artisan-tags">
+                            <span class="artisan-tag">Weaving</span>
+                            <span class="artisan-tag">Songket</span>
+                        </div>
+                        <p class="artisan-bio">She's a master songket weaver preserving the art of weaving gold-threaded textiles. Her hands-on work with Tanoti's artisans has revived this royal craft, and she's frequently photographed at workshops or exhibitions in Kuching.</p>
+                        <div class="artisan-meta">
+                            <span class="artisan-meta-item">
+                                <i class="fas fa-map-marker-alt"></i> Sarawak, Malaysia
+                            </span>
+                        </div>
+
+                        <a href="#" class="view-profile-btn">Full View <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+                
+                <!-- Artisan 5: Rozana Musa -->
+                <div class="artisan-card pottery" role="listitem" tabindex="0">
+                    <div class="artisan-image">
+                        <img src="./artisan_5.jpg" alt="A ceramicist from Malacca" loading="eager">
+                    </div>
+                    <div class="artisan-details">
+                        <h3 class="artisan-name">Rozana Musa</h3>
+                        <div class="artisan-tags">
+                            <span class="artisan-tag">Pottery</span>
+                            <span class="artisan-tag">Ceramics</span>
+                        </div>
+                        <p class="artisan-bio">Her minimalist yet functional pieces reflect a modern take on traditional pottery. She's active in the craft community, and her works are often showcased (and pictured) in Malaysian art and dining circles.</p>
+                        <div class="artisan-meta">
+                            <span class="artisan-meta-item">
+                                <i class="fas fa-map-marker-alt"></i> Melaka, Malaysia
+                            </span>
+                        </div>
+
+                        <a href="#" class="view-profile-btn">Full View <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+                
+                <!-- Artisan 6: Lee Chee Cheng -->
+                <div class="artisan-card woodworking" role="listitem" tabindex="0">
+                    <div class="artisan-image">
+                        <img src="./artisan_6.jpg" alt="A master woodcarver from Penang" loading="eager">
+                    </div>
+                    <div class="artisan-details">
+                        <h3 class="artisan-name">Lee Chee Cheng</h3>
+                        <div class="artisan-tags">
+                            <span class="artisan-tag">Woodworking</span>
+                            <span class="artisan-tag">Traditional</span>
+                        </div>
+                        <p class="artisan-bio">Known for carving traditional Chinese signboards with Jelutong wood and gold leaf. Based at Sung Dynasty Wood Carving on Carnavon Street, his meticulous craft is a dying art, and he's been featured in heritage articles with clear images of him at work.</p>
+                        <div class="artisan-meta">
+                            <span class="artisan-meta-item">
+                                <i class="fas fa-map-marker-alt"></i> Penang, Malaysia
+                            </span>
+                        </div>
+
+                        <a href="#" class="view-profile-btn">Full View <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+                
+                <!-- Artisan 7: Norhaiza Noordin -->
+                <div class="artisan-card traditional-art" role="listitem" tabindex="0">
+                    <div class="artisan-image">
+                        <img src="./artisan_7.jpg" alt="Norhaiza Noordin creating a shadow puppet figure" loading="eager">
+                    </div>
+                    <div class="artisan-details">
+                        <h3 class="artisan-name">Norhaiza Noordin</h3>
+                        <div class="artisan-tags">
+                            <span class="artisan-tag">Shadow Puppets</span>
+                            <span class="artisan-tag">Traditional Arts</span>
+                        </div>
+                        <p class="artisan-bio">A dedicated shadow puppet craftsman from Kelantan who has modernized traditional wayang kulit patterns. His intricate carvings preserve Malaysian cultural heritage while making the art form accessible to new generations.</p>
+                        <div class="artisan-meta">
+                            <span class="artisan-meta-item">
+                                <i class="fas fa-map-marker-alt"></i> Kelantan, Malaysia
+                            </span>
+                        </div>
+
+                        <a href="#" class="view-profile-btn">Full View <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+
+                <!-- Artisan 8: Asmah Ismail -->
+                <div class="artisan-card weaving" role="listitem" tabindex="0">
+                    <div class="artisan-image">
+                        <img src="./artisan_8.jpg" alt="Asmah Ismail weaving intricate pandan leaf products" loading="eager">
+                    </div>
+                    <div class="artisan-details">
+                        <h3 class="artisan-name">Asmah Ismail</h3>
+                        <div class="artisan-tags">
+                            <span class="artisan-tag">Weaving</span>
+                            <span class="artisan-tag">Pandan Craft</span>
+                        </div>
+                        <p class="artisan-bio">A renowned pandan weaver from Sarawak who transforms this versatile leaf into exquisite mats, baskets, and decorative items. Her commitment to sustainable crafts has inspired a revival of interest in this traditional skill.</p>
+                        <div class="artisan-meta">
+                            <span class="artisan-meta-item">
+                                <i class="fas fa-map-marker-alt"></i> Sarawak, Malaysia
+                            </span>
+                        </div>
+
+                        <a href="#" class="view-profile-btn">Full View <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+
+                <!-- Artisan 9: Mohd Daud bin Yusoff -->
+                <div class="artisan-card jewelry metalwork" role="listitem" tabindex="0">
+                    <div class="artisan-image">
+                        <img src="./artisan_9.jpg" alt="Mohd Daud bin Yusoff crafting silver jewelry in his workshop" loading="eager">
+                    </div>
+                    <div class="artisan-details">
+                        <h3 class="artisan-name">Mohd Daud bin Yusoff (Pak Daud)</h3>
+                        <div class="artisan-tags">
+                            <span class="artisan-tag">Silversmith</span>
+                            <span class="artisan-tag">Jewelry</span>
+                        </div>
+                        <p class="artisan-bio">A master silversmith from Kelantan who blends traditional Malay motifs with contemporary designs. His intricate filigree work has been featured in international exhibitions, bringing global attention to Malaysian metalcraft.</p>
+                        <div class="artisan-meta">
+                            <span class="artisan-meta-item">
+                                <i class="fas fa-map-marker-alt"></i> Kota Bharu, Kelantan, Malaysia
+                            </span>
+                        </div>
+
+                        <a href="#" class="view-profile-btn">Full View <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+
+                <!-- Artisan 10: Siti Zainon Ismail -->
+                <div class="artisan-card batik" role="listitem" tabindex="0">
+                    <div class="artisan-image">
+                        <img src="./artisan_10.jpg" alt="Siti Zainon Ismail creating intricate batik designs" loading="eager">
+                    </div>
+                    <div class="artisan-details">
+                        <h3 class="artisan-name">Siti Zainon Ismail</h3>
+                        <div class="artisan-tags">
+                            <span class="artisan-tag">Batik</span>
+                            <span class="artisan-tag">Textile Arts</span>
+                        </div>
+                        <p class="artisan-bio">An accomplished batik artist, cultural anthropologist, and writer from Terengganu. Her innovative designs incorporate traditional elements with abstract forms, creating a unique aesthetic that has transformed contemporary Malaysian batik.</p>
+                        <div class="artisan-meta">
+                            <span class="artisan-meta-item">
+                                <i class="fas fa-map-marker-alt"></i> Terengganu, Malaysia
+                            </span>
+                        </div>
+
+                        <a href="#" class="view-profile-btn">Full View <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+
+                <!-- Artisan 11: Haja Mohideen Mohammed Shariff -->
+                <div class="artisan-card traditional-art" role="listitem" tabindex="0">
+                    <div class="artisan-image">
+                        <img src="./artisan_11.jpg" alt="Haja Mohideen Mohammed Shariff working on a headwear piece" loading="eager">
+                    </div>
+                    <div class="artisan-details">
+                        <h3 class="artisan-name">Haja Mohideen Mohammed Shariff</h3>
+                        <div class="artisan-tags">
+                            <span class="artisan-tag">Songkok</span>
+                            <span class="artisan-tag">Traditional Crafts</span>
+                        </div>
+                        <p class="artisan-bio">At 69, Haja Mohideen is one of the last traditional songkok makers in Penang, handcrafting these Malay headgear pieces since 1974. His family legacy (started by his father in 1936) includes making songkoks for notable figures like the Raja of Perlis and Tun Dr. Mahathir.</p>
+                        <div class="artisan-meta">
+                            <span class="artisan-meta-item">
+                                <i class="fas fa-map-marker-alt"></i> Penang, Malaysia
+                            </span>
+                        </div>
+
+                        <a href="#" class="view-profile-btn">Full View <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+                
+                <!-- Artisan 12: Nik Rashiddin Nik Hussein -->
+                <div class="artisan-card woodworking" role="listitem" tabindex="0">
+                    <div class="artisan-image">
+                        <img src="./artisan_12.jpg" alt="Nik Rashiddin Nik Hussein carving intricate wooden designs" loading="eager">
+                    </div>
+                    <div class="artisan-details">
+                        <h3 class="artisan-name">Nik Rashiddin Nik Hussein</h3>
+                        <div class="artisan-tags">
+                            <span class="artisan-tag">Woodcarving</span>
+                            <span class="artisan-tag">Traditional Arts</span>
+                        </div>
+                        <p class="artisan-bio">A master woodcarver from Kelantan known for his exquisite carvings of traditional house components, furniture, and decorative items. His legacy lives on through his students who continue to preserve the Malay woodcarving tradition.</p>
+                        <div class="artisan-meta">
+                            <span class="artisan-meta-item">
+                                <i class="fas fa-map-marker-alt"></i> Kelantan, Malaysia
+                            </span>
+                        </div>
+
+                        <a href="#" class="view-profile-btn">Full View <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+                
+                <!-- Artisan 13: Abdul Rahman Abu Bakar -->
+                <div class="artisan-card kite" role="listitem" tabindex="0">
+                    <div class="artisan-image">
+                        <img src="./artisan_13.jpg" alt="Abdul Rahman Abu Bakar creating a traditional kite" loading="eager">
+                    </div>
+                    <div class="artisan-details">
+                        <h3 class="artisan-name">Abdul Rahman Abu Bakar (Pak Rahman)</h3>
+                        <div class="artisan-tags">
+                            <span class="artisan-tag">Kite Making</span>
+                            <span class="artisan-tag">Wau Bulan</span>
+                        </div>
+                        <p class="artisan-bio">Known for crafting the Wau Bulan, a crescent moon-shaped kite that's a national symbol of Malaysia. His intricate designs, often featuring vibrant floral patterns, are celebrated at cultural festivals and competitions across the country.</p>
+                        <div class="artisan-meta">
+                            <span class="artisan-meta-item">
+                                <i class="fas fa-map-marker-alt"></i> Kelantan, Malaysia
+                            </span>
+                        </div>
+
+                        <a href="#" class="view-profile-btn">Full View <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+
+                <!-- Artisan 14: Hamir Soib -->
+                <div class="artisan-card pottery" role="listitem" tabindex="0">
+                    <div class="artisan-image">
+                        <img src="./artisan_14.jpg" alt="Hamir Soib creating pottery" loading="eager">
+                    </div>
+                    <div class="artisan-details">
+                        <h3 class="artisan-name">Hamir Soib</h3>
+                        <div class="artisan-tags">
+                            <span class="artisan-tag">Ceramics</span>
+                            <span class="artisan-tag">Contemporary</span>
+                        </div>
+                        <p class="artisan-bio">A multidisciplinary artist known for integrating pottery into his artwork, alongside his famous paintings. His ceramic pieces, often bold and artistic, have been exhibited in galleries across Malaysia. His dual expertise makes him a standout in the craft scene.</p>
+                        <div class="artisan-meta">
+                            <span class="artisan-meta-item">
+                                <i class="fas fa-map-marker-alt"></i> Kuala Lumpur, Malaysia
+                            </span>
+                        </div>
+
+                        <a href="#" class="view-profile-btn">Full View <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+
+                <!-- Artisan 15: Abdul Aziz bin Abdul Jamil -->
+                <div class="artisan-card metalwork" role="listitem" tabindex="0">
+                    <div class="artisan-image">
+                        <img src="./artisan_15.jpg" alt="Abdul Aziz bin Abdul Jamil forging a keris blade" loading="eager">
+                    </div>
+                    <div class="artisan-details">
+                        <h3 class="artisan-name">Abdul Aziz bin Abdul Jamil (Pak Mazin)</h3>
+                        <div class="artisan-tags">
+                            <span class="artisan-tag">Keris Making</span>
+                            <span class="artisan-tag">Metalwork</span>
+                        </div>
+                        <p class="artisan-bio">Renowned for his craftsmanship in forging blades for royalty, including the King of Malaysia. Starting at age 10 and mastering the craft by 16, he uses traditional methods—hammering and folding metal 21 times with seven metals symbolizing protection and unity.</p>
+                        <div class="artisan-meta">
+                            <span class="artisan-meta-item">
+                                <i class="fas fa-map-marker-alt"></i> Kuala Kangsar, Perak, Malaysia
+                            </span>
+                        </div>
+
+                        <a href="#" class="view-profile-btn">Full View <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Artisan Modal -->
+    <div class="artisan-modal" id="artisan-modal" role="dialog" aria-label="Artisan details">
+        <div class="modal-content">
+            <button class="close-modal" tabindex="0" aria-label="Close modal">
+                <i class="fas fa-times"></i>
+            </button>
+            
+            <div class="modal-main">
+                <div class="modal-image-container">
+                    <img src="" alt="" id="modal-img" class="modal-image">
+                    <button class="fullscreen-btn" id="fullscreen-btn" aria-label="View fullscreen">
+                        <i class="fas fa-expand"></i>
+                    </button>
+                </div>
+                
+                <div class="modal-info">
+                    <h3 id="modal-name"></h3>
+                    <div class="modal-tags" id="modal-tags">
+                        <!-- Tags will be added dynamically -->
+                    </div>
+                    
+                    <p id="modal-bio"></p>
+                    
+                    <div class="modal-meta">
+                        <div class="modal-meta-item">
+                            <div class="modal-meta-label">Location</div>
+                            <div class="modal-meta-value" id="modal-location"></div>
+                        </div>
+                        <div class="modal-meta-item">
+                            <div class="modal-meta-label">Years Active</div>
+                            <div class="modal-meta-value">10+ years</div>
+                        </div>
+                        <div class="modal-meta-item">
+                            <div class="modal-meta-label">Materials</div>
+                            <div class="modal-meta-value">Traditional & natural</div>
+                        </div>
+                    </div>
+                    
+
+                    
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Fullscreen Image Overlay -->
+    <div class="fullscreen-overlay" id="fullscreen-overlay">
+        <img src="" alt="" class="fullscreen-image" id="fullscreen-image">
+        <button class="fullscreen-close" id="fullscreen-close" aria-label="Close fullscreen">
+            <i class="fas fa-times"></i>
+        </button>
+    </div>
+
+    <!-- Footer Component -->
+    <div id="footer-container"></div>
+
+    <!-- Scripts -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Intersection Observer for scroll animations
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, { threshold: 0.1 });
+
+            // Observe all sections
+            document.querySelectorAll('.featured-section, .all-artisans-section, .join-section').forEach(section => {
+                observer.observe(section);
+            });
+
+            // Back to top button
+            const backToTopBtn = document.getElementById('back-to-top');
+            
+            window.addEventListener('scroll', () => {
+                // Back to top visibility
+                backToTopBtn.classList.toggle('visible', window.scrollY > 500);
+            });
+            
+            backToTopBtn.addEventListener('click', () => {
+                window.scrollTo({
+                    top: 0,
+                    behavior: 'smooth'
+                });
+            });
+
+            // Combined filter and search functionality
+            const filterButtons = document.querySelectorAll('.filter-btn');
+            const artisanCards = document.querySelectorAll('.artisan-card');
+            const searchInput = document.getElementById('search-input');
+
+            function filterAndSearchArtisans() {
+                const searchTerm = searchInput.value.toLowerCase().trim();
+                const activeFilter = document.querySelector('.filter-btn.active').getAttribute('data-filter');
+
+                artisanCards.forEach(card => {
+                    // Check filter
+                    const filterMatch = activeFilter === 'all' || card.classList.contains(activeFilter);
+
+                    // Check search term
+                    const name = card.querySelector('.artisan-name').textContent.toLowerCase();
+                    const bio = card.querySelector('.artisan-bio').textContent.toLowerCase();
+                    const tags = Array.from(card.querySelectorAll('.artisan-tag')).map(tag => tag.textContent.toLowerCase());
+                    const location = card.querySelector('.artisan-meta-item')?.textContent.toLowerCase() || '';
+                    
+                    const searchMatch = name.includes(searchTerm) || 
+                                       bio.includes(searchTerm) || 
+                                       tags.some(tag => tag.includes(searchTerm)) ||
+                                       location.includes(searchTerm);
+
+                    // Show or hide card
+                    const shouldShow = filterMatch && searchMatch;
+                    card.classList.toggle('hidden', !shouldShow);
+                });
+            }
+
+            // Event listener for filter buttons
+            filterButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    filterButtons.forEach(btn => {
+                        btn.classList.remove('active');
+                        btn.setAttribute('aria-checked', 'false');
+                    });
+                    button.classList.add('active');
+                    button.setAttribute('aria-checked', 'true');
+                    filterAndSearchArtisans();
+                });
+            });
+
+            // Event listener for search input
+            searchInput.addEventListener('input', filterAndSearchArtisans);
+
+            // Initial display
+            filterAndSearchArtisans();
+
+
+
+            // Modal functionality
+            const modal = document.getElementById('artisan-modal');
+            const modalImg = document.getElementById('modal-img');
+            const modalName = document.getElementById('modal-name');
+            const modalBio = document.getElementById('modal-bio');
+            const modalLocation = document.getElementById('modal-location');
+            const modalTags = document.getElementById('modal-tags');
+    
+            const closeModal = document.querySelector('.close-modal');
+
+            // Open modal function
+            function openModal(artisanCard) {
+                // Get data from card
+                const img = artisanCard.querySelector('.artisan-image img');
+                const name = artisanCard.querySelector('.artisan-name').textContent;
+                const bio = artisanCard.querySelector('.artisan-bio').textContent;
+                const location = artisanCard.querySelector('.artisan-meta-item').textContent.trim();
+                
+                // Get tags
+                const tags = Array.from(artisanCard.querySelectorAll('.artisan-tag'))
+                    .map(tag => tag.textContent);
+                
+                // Update modal content
+                modalImg.src = img.src;
+                modalImg.alt = img.alt;
+                modalName.textContent = name;
+                modalBio.textContent = bio;
+                modalLocation.textContent = location.replace(/^\s*\S+\s*/, ''); // Remove icon
+                
+                // Generate tags
+                modalTags.innerHTML = '';
+                tags.forEach(tag => {
+                    const tagEl = document.createElement('span');
+                    tagEl.className = 'modal-tag';
+                    tagEl.textContent = tag;
+                    modalTags.appendChild(tagEl);
+                });
+                
+
+                
+                // Show modal
+                modal.classList.add('active');
+                document.body.style.overflow = 'hidden';
+                closeModal.focus();
+            }
+
+            // Attach click event to all artisan cards
+            document.addEventListener('click', function(e) {
+                const artisanCard = e.target.closest('.artisan-card');
+                if (artisanCard && !e.target.closest('.view-profile-btn')) {
+                    openModal(artisanCard);
+                }
+            });
+
+            // Attach click event to all "Full View" buttons
+            document.addEventListener('click', function(e) {
+                if (e.target.closest('.view-profile-btn')) {
+                    e.preventDefault(); // Prevent default link behavior
+                    const artisanCard = e.target.closest('.artisan-card');
+                    if (artisanCard) {
+                        openModal(artisanCard);
+                    }
+                }
+            });
+
+            // Close modal events
+            closeModal.addEventListener('click', () => {
+                modal.classList.remove('active');
+                document.body.style.overflow = '';
+            });
+            
+            modal.addEventListener('click', (e) => {
+                if (e.target === modal) {
+                    modal.classList.remove('active');
+                    document.body.style.overflow = '';
+                }
+            });
+            
+            document.addEventListener('keydown', (e) => {
+                if (modal.classList.contains('active') && e.key === 'Escape') {
+                    modal.classList.remove('active');
+                    document.body.style.overflow = '';
+                }
+            });
+
+            // Fullscreen image functionality
+            const fullscreenBtn = document.getElementById('fullscreen-btn');
+            const fullscreenOverlay = document.getElementById('fullscreen-overlay');
+            const fullscreenImage = document.getElementById('fullscreen-image');
+            const fullscreenClose = document.getElementById('fullscreen-close');
+
+            fullscreenBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                const modalImg = document.getElementById('modal-img');
+                fullscreenImage.src = modalImg.src;
+                fullscreenImage.alt = modalImg.alt;
+                fullscreenOverlay.classList.add('active');
+            });
+
+            fullscreenClose.addEventListener('click', () => {
+                fullscreenOverlay.classList.remove('active');
+            });
+
+            fullscreenOverlay.addEventListener('click', (e) => {
+                if (e.target === fullscreenOverlay) {
+                    fullscreenOverlay.classList.remove('active');
+                }
+            });
+
+            document.addEventListener('keydown', (e) => {
+                if (fullscreenOverlay.classList.contains('active') && e.key === 'Escape') {
+                    fullscreenOverlay.classList.remove('active');
+                }
+            });
+        });
+    </script>
+    <script src="jss.js"></script>
+</body>
+</html>

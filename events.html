@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CraftGallery - Events & Workshops</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Navigation Component -->
+    <div id="navigation-container"></div>
+
+    <!-- Main Content -->
+    <main id="main-content">
+        <!-- Hero Section -->
+        <section class="gallery-hero">
+            <div class="container">
+                <h1>Connect, Create, and Learn</h1>
+                <p>Join our artisan-led events to experience the magic of Malaysian crafts firsthand.</p>
+            </div>
+        </section>
+
+        <!-- Events Section -->
+        <section class="events-section">
+            <div class="container">
+                <!-- Filter Controls -->
+                <div class="filter-controls-events">
+                    <div class="search-container-events">
+                        <i class="fas fa-search search-icon"></i>
+                        <input type="text" id="event-search" placeholder="Search events, artisans, or locations...">
+                    </div>
+                    <div class="filter-group-events">
+                        <select id="event-category-filter" aria-label="Filter by category">
+                            <option value="all">All Categories</option>
+                            <option value="batik">Batik</option>
+                            <option value="pottery">Pottery</option>
+                            <option value="weaving">Weaving</option>
+                            <option value="woodworking">Woodworking</option>
+                        </select>
+                        <select id="event-month-filter" aria-label="Filter by month">
+                            <option value="all">All Months</option>
+                            <option value="2024-08">August 2024</option>
+                            <option value="2024-09">September 2024</option>
+                            <option value="2024-10">October 2024</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Events Grid -->
+                <div class="events-grid" id="events-grid">
+                    <!-- Event cards will be populated by JavaScript -->
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Booking Modal -->
+    <div id="booking-modal" class="modal-events" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <div class="modal-content-events">
+            <button class="close-button-events" aria-label="Close modal">&times;</button>
+            <div id="modal-body-events"></div>
+        </div>
+    </div>
+
+    <!-- Footer Component -->
+    <div id="footer-container"></div>
+
+    <!-- Scripts -->
+    <script src="jss.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const events = [
+                {
+                    title: 'Batik Making Workshop',
+                    artisan: 'Siti Zainon Ismail',
+                    date: '2024-08-15',
+                    location: 'Terengganu, Malaysia',
+                    price: 150,
+                    category: 'batik',
+                    image: 'ticket.jpg',
+                    description: 'Learn the traditional art of Batik printing from a master. All materials provided. Suitable for beginners.'
+                },
+                {
+                    title: 'Advanced Pottery Wheel Class',
+                    artisan: 'Rozana Musa',
+                    date: '2024-08-22',
+                    location: 'Melaka, Malaysia',
+                    price: 250,
+                    category: 'pottery',
+                    image: 'ticket.jpg',
+                    description: 'Refine your pottery skills with advanced techniques on the wheel. For intermediate to advanced potters.'
+                },
+                {
+                    title: 'Introduction to Songket Weaving',
+                    artisan: 'Tengku Marina Ibrahim',
+                    date: '2024-09-05',
+                    location: 'Sarawak, Malaysia',
+                    price: 300,
+                    category: 'weaving',
+                    image: 'ticket.jpg',
+                    description: 'A rare opportunity to learn the basics of Songket weaving, a treasured Malaysian heritage.'
+                },
+                {
+                    title: 'Wood Carving for Beginners',
+                    artisan: 'Ruwaida Baharudin',
+                    date: '2024-09-18',
+                    location: 'Shah Alam, Selangor',
+                    price: 180,
+                    category: 'woodworking',
+                    image: 'ticket.jpg',
+                    description: 'Discover the joy of wood carving. Learn to handle tools safely and create your first piece.'
+                },
+                {
+                    title: 'Family Fun: Pottery Hand-Building',
+                    artisan: 'Hamir Soib',
+                    date: '2024-10-12',
+                    location: 'Selangor, Malaysia',
+                    price: 120,
+                    category: 'pottery',
+                    image: 'ticket.jpg',
+                    description: 'A fun-filled day for the family to get their hands dirty and create unique pottery pieces together.'
+                }
+            ];
+
+            const eventsGrid = document.getElementById('events-grid');
+            const modal = document.getElementById('booking-modal');
+            const modalBody = document.getElementById('modal-body-events');
+            const closeButton = document.querySelector('.close-button-events');
+
+            function renderEvents(filteredEvents) {
+                eventsGrid.innerHTML = '';
+                if (filteredEvents.length === 0) {
+                    eventsGrid.innerHTML = '<p>No events found matching your criteria.</p>';
+                    return;
+                }
+                filteredEvents.forEach(event => {
+                    const eventCard = document.createElement('div');
+                    eventCard.className = 'event-card';
+                    eventCard.innerHTML = `
+                        <div class="event-image"><img src="${event.image}" alt="${event.title}"></div>
+                        <div class="event-content">
+                            <div class="event-date">${new Date(event.date).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}</div>
+                            <h3 class="event-title">${event.title}</h3>
+                            <p class="event-artisan">with ${event.artisan}</p>
+                            <div class="event-details">
+                                <span><i class="fas fa-map-marker-alt"></i> ${event.location}</span>
+                                <span><i class="fas fa-tag"></i> RM${event.price}</span>
+                            </div>
+                            <button class="btn-book">Book Now</button>
+                        </div>
+                    `;
+                    eventsGrid.appendChild(eventCard);
+
+                    eventCard.querySelector('.btn-book').addEventListener('click', () => {
+                        openModal(event);
+                    });
+                });
+            }
+
+            function openModal(event) {
+                modalBody.innerHTML = `
+                    <h2 id="modal-title">${event.title}</h2>
+                    <p><strong>Artisan:</strong> ${event.artisan}</p>
+                    <p><strong>Date:</strong> ${new Date(event.date).toLocaleDateString('en-US', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' })}</p>
+                    <p><strong>Location:</strong> ${event.location}</p>
+                    <p>${event.description}</p>
+                    <form id="booking-form">
+                        <label for="name">Full Name:</label>
+                        <input type="text" id="name" required>
+                        <label for="email">Email:</label>
+                        <input type="email" id="email" required>
+                        <label for="tickets">Number of Tickets:</label>
+                        <input type="number" id="tickets" min="1" value="1" required>
+                        <p class="total-price">Total: RM<span id="total-price">${event.price}</span></p>
+                        <button type="submit" class="btn-submit-booking">Confirm Booking</button>
+                    </form>
+                `;
+                modal.style.display = 'flex';
+
+                const ticketsInput = document.getElementById('tickets');
+                const totalPriceSpan = document.getElementById('total-price');
+                ticketsInput.addEventListener('input', () => {
+                    totalPriceSpan.textContent = event.price * ticketsInput.value;
+                });
+
+                document.getElementById('booking-form').addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    alert('Booking confirmed! A confirmation email has been sent.');
+                    modal.style.display = 'none';
+                });
+            }
+
+            function closeModal() {
+                modal.style.display = 'none';
+            }
+
+            closeButton.onclick = closeModal;
+
+            window.onclick = (event) => {
+                if (event.target == modal) {
+                    closeModal();
+                }
+            }
+            
+            window.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape' && modal.style.display === 'flex') {
+                    closeModal();
+                }
+            });
+
+            function filterEvents() {
+                const searchTerm = document.getElementById('event-search').value.toLowerCase();
+                const category = document.getElementById('event-category-filter').value;
+                const month = document.getElementById('event-month-filter').value;
+
+                const filtered = events.filter(event => {
+                    const eventMonth = event.date.substring(0, 7);
+                    return (searchTerm === '' || 
+                            event.title.toLowerCase().includes(searchTerm) || 
+                            event.artisan.toLowerCase().includes(searchTerm) || 
+                            event.location.toLowerCase().includes(searchTerm)) &&
+                           (category === 'all' || event.category === category) &&
+                           (month === 'all' || eventMonth === month);
+                });
+                renderEvents(filtered);
+            }
+
+            document.getElementById('event-search').addEventListener('input', filterEvents);
+            document.getElementById('event-category-filter').addEventListener('change', filterEvents);
+            document.getElementById('event-month-filter').addEventListener('change', filterEvents);
+
+            renderEvents(events);
+        });
+    </script>
+</body>
+</html>
